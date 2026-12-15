@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --color-primary: #0F172A;
+  --color-primary-hover: #1E293B;
+  --color-savings: #047857;
+  --color-savings-bg: #ECFDF5;
+  --color-bloat: #B91C1C;
+  --color-accent: #1D4ED8;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--color-primary);
+}

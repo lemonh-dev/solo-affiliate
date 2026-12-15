@@ -1,0 +1,251 @@
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+import { z } from 'zod';
+import { CalculationResult } from '@/lib/calculator';
+import { generateAuditPdfReport } from '@/lib/pdf-export';
+import { CalculatorInput } from '@/lib/schema';
+import { serializeCalculatorStateToUrl } from '@/lib/url-state';
+
+interface EmailGateModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  result: CalculationResult | null;
+  input: CalculatorInput | null;
+  kitFormId?: string;
+}
+
+const LeadFormSchema = z.object({
+  email: z.string().trim().email('Please enter a valid work or personal email address.'),
+  firstName: z.string().trim().max(50).optional(),
+});
+
+export default function EmailGateModal({
+  isOpen,
+  onClose,
+  result,
+  input,
+  kitFormId = process.env.NEXT_PUBLIC_KIT_FORM_ID || 'YOUR_KIT_FORM_ID',
+}: EmailGateModalProps) {
+  const [email, setEmail] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const emailInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setStatus('idle');
+      setErrorMessage(null);
+      setTimeout(() => emailInputRef.current?.focus(), 50);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  if (!isOpen || !result || !input) return null;
+
+  const getShareUrl = () =>
+    typeof window !== 'undefined'
+      ? serializeCalculatorStateToUrl(window.location.href, input)
+      : 'https://solostack.io';
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (honeypot) {
+      setStatus('success');
+      return;
+    }
+
+    const parsed = LeadFormSchema.safeParse({ email, firstName });
+    if (!parsed.success) {
+      setErrorMessage(parsed.error.issues[0]?.message || 'Invalid email address.');
+      return;
+    }
+
+    setStatus('submitting');
+    setErrorMessage(null);
+
+    const shareUrl = getShareUrl();
+
+    try {
+      const formData = new FormData();
+      formData.append('email_address', parsed.data.email);
+      if (parsed.data.firstName) {
+        formData.append('first_name', parsed.data.firstName);
+      }
+      formData.append('fields[stack_annual_savings]', String(result.annualSoftwareSavings));
+      formData.append('fields[recommended_tools]', result.recommendedStacks.map((s) => s.id).join(','));
+      formData.append('fields[share_stack_url]', shareUrl);
+
+      if (kitFormId && kitFormId !== 'YOUR_KIT_FORM_ID') {
+        const response = await fetch(`https://app.kit.com/forms/${kitFormId}/subscriptions`, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' },
+        });
+
+        if (!response.ok) {
+          throw new Error('Subscription endpoint returned an error.');
+        }
+      }
+
+      await generateAuditPdfReport(result, input, shareUrl, parsed.data.firstName);
+      setStatus('success');
+    } catch {
+      setStatus('error');
+      setErrorMessage(
+        'We had trouble connecting to the email server. Please try again or download the PDF below.'
+      );
+    }
+  };
+
+  const handleFallbackPdfDownload = async () => {
+    await generateAuditPdfReport(result, input, getShareUrl(), firstName);
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="email-gate-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
+    >
+      <div className="relative w-full max-w-md rounded-[12px] border border-slate-200 bg-white p-6 shadow-xl">
+        <button
+          type="button"
+          aria-label="Close modal"
+          onClick={onClose}
+          className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+        >
+          ✕
+        </button>
+
+        {status === 'success' ? (
+          <div className="py-4 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#ECFDF5] text-xl font-bold text-[#047857]">
+              ✓
+            </div>
+            <h3 id="email-gate-title" className="mt-4 text-xl font-bold text-[#0F172A]">
+              Your PDF Audit Is Downloading!
+            </h3>
+            <p className="mt-2 text-sm text-slate-600">
+              We also sent your <strong>Solopreneur OS Notion Template + 5 Make Blueprints</strong>{' '}
+              to <strong className="text-[#0F172A]">{email}</strong>.
+            </p>
+            <div className="mt-6 flex flex-col gap-2.5">
+              <button
+                type="button"
+                onClick={handleFallbackPdfDownload}
+                className="w-full rounded-[8px] border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0F172A] hover:bg-[#F1F5F9]"
+              >
+                Download PDF Again
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full rounded-[8px] bg-[#0F172A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1E293B]"
+              >
+                Back to Calculator
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <span className="inline-block rounded bg-[#ECFDF5] px-2.5 py-0.5 text-xs font-bold text-[#047857]">
+              FREE PDF + TEMPLATE VAULT
+            </span>
+            <h3 id="email-gate-title" className="mt-2.5 text-xl font-bold text-[#0F172A]">
+              Export Your Custom Stack Audit
+            </h3>
+            <p className="mt-1.5 text-sm text-slate-600">
+              Unlock your 1-page PDF breakdown (ready for CPA tax prep) plus instant access to the{' '}
+              <strong>Solopreneur OS Notion Template & 5 Make.com Blueprints</strong>.
+            </p>
+
+            <form onSubmit={handleSubmit} className="mt-5 space-y-3.5" noValidate>
+              <input
+                type="text"
+                name="website_url"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="hidden"
+                aria-hidden="true"
+              />
+
+              <div>
+                <label htmlFor="lead-email" className="block text-xs font-semibold text-slate-700">
+                  Email Address <span className="text-[#B91C1C]">*</span>
+                </label>
+                <input
+                  ref={emailInputRef}
+                  id="lead-email"
+                  type="email"
+                  required
+                  placeholder="you@yourdomain.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="mt-1 w-full rounded-[8px] border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="lead-fname" className="block text-xs font-semibold text-slate-700">
+                  First Name <span className="font-normal text-slate-400">(Optional, for PDF header)</span>
+                </label>
+                <input
+                  id="lead-fname"
+                  type="text"
+                  placeholder="Alex"
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
+                  className="mt-1 w-full rounded-[8px] border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
+                />
+              </div>
+
+              {errorMessage && (
+                <div role="alert" className="rounded-[8px] bg-red-50 p-3 text-xs text-[#B91C1C]">
+                  <p>{errorMessage}</p>
+                  {status === 'error' && (
+                    <button
+                      type="button"
+                      onClick={handleFallbackPdfDownload}
+                      className="mt-1.5 font-bold underline"
+                    >
+                      Download PDF directly anyway →
+                    </button>
+                  )}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={status === 'submitting'}
+                className="w-full rounded-[8px] bg-[#0F172A] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+              >
+                {status === 'submitting'
+                  ? 'Generating PDF & Sending...'
+                  : 'Download PDF Report & Free Templates →'}
+              </button>
+
+              <p className="text-center text-[11px] text-slate-500">
+                Zero spam. Unsubscribe in 1 click anytime (CAN-SPAM & CCPA compliant).
+              </p>
+            </form>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,74 @@
+# SoloStack.io — Solopreneur Tech Stack & Subscription Bloat Calculator
+
+> Free interactive financial utility helping US one-person businesses (solopreneurs, freelancers, independent consultants, and digital creators) identify overlapping SaaS subscriptions, quantify reclaimed admin time (Hourly Rate ROI), and estimate IRS Schedule C software tax deductions.
+
+## Core Methodology & Formulas
+- Direct Software Savings = (Sum of Current Monthly Subscriptions - Consolidated Lean Stack Monthly Cost) * 12
+- Hourly Rate ROI = Estimated Weekly Admin Hours Saved * 52 * Solopreneur Hourly Rate (default $75/hr)
+- Estimated US Tax Write-Off = Annual Lean Stack Spend * Effective Marginal Tax Bracket (22%, 24%, or 32%)
+- Pricing Data Source: Updated monthly via verified public SaaS entry-tier pricing (USD) in `src/data/pricing-data.json`.
+
+## Primary Interactive Tools & Pages
+- [Main Subscription Bloat Calculator](https://solostack.io/): Interactive audit tool with shareable URL query state (?t=...&c=...&r=...&h=...&tx=...).
+- [Minimum Hourly Rate & Time ROI Calculator](https://solostack.io/tools/hourly-rate-roi-calculator/): Calculate minimum billable hourly rate and annual automation Time ROI (`Hours Saved/Week * 52 * Hourly Rate`).
+- [Email List Cost & Tier Break-Even Calculator](https://solostack.io/tools/email-list-cost-calculator/): Compare 2026 email pricing at 1K, 10K, and 25K+ subscribers across Kit, Beehiiv, MailerLite, and Mailchimp.
+- [Full-Time Salary to Freelance Rate Converter](https://solostack.io/tools/salary-to-freelance-rate/): Convert W-2 salary into 1099 hourly and day rates including 15.3% SE tax, health insurance, PTO, and software overhead.
+- [Creator Net Margin & Platform Fee Calculator](https://solostack.io/tools/creator-net-margin-calculator/): Separate Schedule C Line 10 payment processing fees from Line 27b SaaS overhead to calculate true creator net margin.
+- [2026 Mileage & Home Office Write-Off Estimator](https://solostack.io/tools/mileage-home-office-calculator/): Estimate 2026 IRS Schedule C Line 9 split mileage ($0.725 H1 / $0.76 H2) and Line 30 simplified home office ($5/sq ft up to 300 sq ft).
+- [2026 Quarterly Estimated Tax & SE Tax Calculator](https://solostack.io/tools/quarterly-tax-calculator-2026/): Estimate 2026 Form 1040-ES quarterly payments and 15.3% SE tax ($184,500 Social Security cap) for Apr 15, Jun 15, Sep 15, and Jan 15.
+- [Profession-Specific Schedule C Deduction Checklist](https://solostack.io/tools/schedule-c-deduction-checklist/): Interactive 2026 IRS Schedule C deduction checklist synced to 40 US solopreneur professions with PDF export.
+- [S-Corp vs. Sole Proprietor Tax Savings Estimator](https://solostack.io/tools/scorp-tax-savings-estimator/): Compare 2026 Sole Proprietor 15.3% SE tax vs. S-Corp Reasonable Salary FICA tax and payroll overhead.
+
+## Programmatic Niche Stack Audits (40 Pages)
+
+### Phase 1 — Content & Media Creators (12 Pages)
+- [Lean Stack for Content Creators](https://solostack.io/stack/content-creator): Eliminate high digital product fees, email list overhead, and sponsorship invoicing bloat.
+- [Lean Stack for YouTubers & Video Creators](https://solostack.io/stack/youtuber): Monetize channel audiences with zero-fee digital downloads, lean sponsorships, and Schedule C tracking.
+- [Lean Stack for Short-Form Video Creators](https://solostack.io/stack/short-form-video-creator): Turn TikTok, Reels, and Shorts traffic into owned email subscribers and digital product revenue.
+- [Lean Stack for Faceless Video Creators](https://solostack.io/stack/faceless-video-creator): Automate AI content pipelines with Make.com and keep more profit from digital funnels.
+- [Lean Stack for Independent Podcasters](https://solostack.io/stack/podcaster): Streamline guest scheduling, sponsor agreements, and listener newsletter monetization.
+- [Lean Stack for Newsletter Writers & Operators](https://solostack.io/stack/newsletter-writer): Scale to 10,000 subscribers for $0/mo and eliminate high digital product transaction fees.
+- [Lean Stack for Independent Bloggers](https://solostack.io/stack/blogger): Monetize organic search traffic with lean email funnels and automated affiliate tracking.
+- [Lean Stack for Indie Authors & Self-Publishers](https://solostack.io/stack/indie-author): Build direct-to-reader email lists and sell bonus digital editions without bloated funnel fees.
+- [Lean Stack for Freelance Photographers](https://solostack.io/stack/photographer): Replace overpriced studio CRMs with lean client contracts, booking, and gear tax write-offs.
+- [Lean Stack for Freelance Videographers](https://solostack.io/stack/videographer): Manage production retainers, shoot scheduling, and equipment depreciation under one roof.
+- [Lean Stack for Independent Musicians](https://solostack.io/stack/musician): Sell sample packs, sheet music, and fan memberships directly without heavy platform cuts.
+- [Lean Stack for Online Course Creators](https://solostack.io/stack/course-creator): Replace $179/mo Kajabi plans with a lean all-in-one course, funnel, and email stack.
+
+### Phase 1 — Consulting, Coaching & Tech (10 Pages)
+- [Lean Stack for Independent Consultants](https://solostack.io/stack/consultant): Consolidate discovery calls, MSAs, and retainer invoicing into one client portal.
+- [Lean Stack for Business Coaches](https://solostack.io/stack/business-coach): Cut $179/mo coaching platform bloat and automate client onboarding and recurring billing.
+- [Lean Stack for Life & Mindset Coaches](https://solostack.io/stack/life-coach): Simplify client intake, session scheduling, and digital workbook sales on a solo budget.
+- [Lean Stack for Freelance Software Developers](https://solostack.io/stack/freelance-developer): Automate client SOWs, milestone billing, and Schedule C home-office deductions.
+- [Lean Stack for Freelance Web Developers](https://solostack.io/stack/web-developer): Manage website build proposals, maintenance retainers, and client handoff workflows.
+- [Lean Stack for Indie Hackers & Micro-SaaS Founders](https://solostack.io/stack/indie-hacker): Keep burn rate near $0 with free-tier email marketing and low-cost Make.com automations.
+- [Lean Stack for Freelance Digital Marketers](https://solostack.io/stack/digital-marketer): Run client funnels, ad reporting automations, and retainer billing without enterprise pricing.
+- [Lean Stack for Independent SEO Consultants](https://solostack.io/stack/seo-consultant): Streamline SEO audit proposals, monthly retainers, and automated rank-report workflows.
+- [Lean Stack for Social Media Managers](https://solostack.io/stack/social-media-manager): Protect agency-style margins by consolidating client onboarding, invoicing, and content glue.
+- [Lean Stack for AI & Automation Consultants](https://solostack.io/stack/automation-consultant): Deliver high-margin Make.com client workflows while keeping internal ops lean and automated.
+
+### Phase 2 — Creative & Writing Services (8 Pages)
+- [Lean Stack for Freelance Graphic & UI Designers](https://solostack.io/stack/freelance-designer): Protect design project margins with unified scope agreements, invoicing, and tax tracking.
+- [Lean Stack for Freelance Writers](https://solostack.io/stack/freelance-writer): Stop losing margin to separate invoicing and e-signature tools on every article retainer.
+- [Lean Stack for Direct-Response Copywriters](https://solostack.io/stack/copywriter): Close high-ticket copywriting retainers faster with integrated proposals, e-signing, and funnels.
+- [Lean Stack for Virtual Assistants (VAs)](https://solostack.io/stack/virtual-assistant): Track billable hours, manage client retainers, and automate admin workflows without SaaS bloat.
+- [Lean Stack for Independent Bookkeepers](https://solostack.io/stack/bookkeeper): Streamline client engagement letters, monthly retainer billing, and onboarding checklists.
+- [Lean Stack for Independent Event Planners](https://solostack.io/stack/event-planner): Replace expensive event CRMs with lean client proposals, milestone payments, and vendor tracking.
+- [Lean Stack for Private Tutors & Educators](https://solostack.io/stack/tutor): Automate lesson scheduling, parent invoicing, and digital study guide sales in one place.
+- [Lean Stack for General 1099 Freelancers](https://solostack.io/stack/general-1099-freelancer): Audit every recurring subscription and maximize your IRS Schedule C Line 27b tax deductions.
+
+### Phase 2 — Commerce, Real Estate & Specialized Services (10 Pages)
+- [Lean Stack for Solo E-Commerce Sellers](https://solostack.io/stack/ecommerce-seller): Cut funnel and email marketing costs while automating order notifications and inventory tax tracking.
+- [Lean Stack for Etsy & Handmade Shop Owners](https://solostack.io/stack/etsy-seller): Build an owned buyer email list outside Etsy and track craft supply Schedule C write-offs.
+- [Lean Stack for Independent Real Estate Agents](https://solostack.io/stack/real-estate-agent): Automate buyer lead funnels, showing scheduling, and 1099 mileage/marketing tax deductions.
+- [Lean Stack for Solo Therapists & Counselors](https://solostack.io/stack/therapist): Reduce administrative software spend on scheduling, invoicing, and private-practice tax prep.
+- [Lean Stack for Private Practice Clinicians](https://solostack.io/stack/private-practice-clinician): Streamline intake scheduling, consulting contracts, and Schedule C practice expense tracking.
+- [Lean Stack for Mobile & Online Notaries](https://solostack.io/stack/notary): Book mobile signings, send invoices to title companies, and track every deductible mile.
+- [Lean Stack for Loan Signing Agents](https://solostack.io/stack/loan-signing-agent): Automate signing order tracking, escrow billing, and Schedule C vehicle deductions.
+- [Lean Stack for Solo Trades & Home Contractors](https://solostack.io/stack/trades-contractor): Send fast job estimates, collect deposits, and capture every tool and truck deduction.
+- [Lean Stack for 1099 Rideshare Drivers](https://solostack.io/stack/rideshare-driver): Ditch overpriced accounting plans and automate IRS Schedule C mileage and phone write-offs.
+- [Lean Stack for 1099 Delivery & Courier Drivers](https://solostack.io/stack/delivery-driver): Keep more of every payout by cutting accounting subscription costs and maximizing tax write-offs.
+
+## Compliance & Disclosures
+- [FTC Affiliate Disclosure & Terms](https://solostack.io/terms): Transparent explanation of recurring SaaS affiliate partnerships.
+- [Privacy Policy](https://solostack.io/privacy): Zero-database client-side architecture; email opt-in managed via Kit.

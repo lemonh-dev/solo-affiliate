@@ -1,0 +1,198 @@
+import { CalculationResult } from './calculator';
+import { CalculatorInput } from './schema';
+
+const formatCurrency = (val: number): string =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: val % 1 === 0 ? 0 : 2,
+  }).format(val);
+
+export async function generateAuditPdfReport(
+  result: CalculationResult,
+  input: CalculatorInput,
+  shareUrl: string,
+  firstName?: string
+): Promise<void> {
+  const { jsPDF } = await import('jspdf');
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const margin = 16;
+  const contentWidth = pageWidth - margin * 2;
+  let y = 18;
+
+  doc.setFillColor(15, 23, 42);
+  doc.rect(0, 0, pageWidth, 34, 'F');
+
+  doc.setTextColor(255, 255, 255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(16);
+  doc.text('SOLOPRENEUR TECH STACK & BLOAT AUDIT', margin, 15);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.5);
+  doc.setTextColor(203, 213, 225);
+  const preparedFor = firstName?.trim() ? `Prepared for: ${firstName.trim()} | ` : '';
+  const dateStr = new Date().toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+  doc.text(`${preparedFor}Generated: ${dateStr} | SoloStack.io`, margin, 24);
+
+  y = 44;
+
+  doc.setFillColor(236, 253, 245);
+  doc.setDrawColor(167, 243, 208);
+  doc.roundedRect(margin, y, contentWidth, 34, 3, 3, 'FD');
+
+  doc.setTextColor(4, 120, 87);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10);
+  doc.text('TOTAL 1ST-YEAR OPTIMIZATION IMPACT', margin + 6, y + 8);
+
+  doc.setFontSize(20);
+  doc.text(`${formatCurrency(result.totalFirstYearImpact)} / yr`, margin + 6, y + 19);
+
+  doc.setTextColor(51, 65, 85);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.text(
+    `Direct Software Savings: ${formatCurrency(result.annualSoftwareSavings)}/yr   |   Time ROI: +${formatCurrency(
+      result.annualTimeValueSaved
+    )}/yr   |   Est. Tax Write-Off: +${formatCurrency(result.estimatedAnnualTaxWriteOff)}/yr`,
+    margin + 6,
+    y + 28
+  );
+
+  y += 44;
+
+  doc.setTextColor(15, 23, 42);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.text(
+    `1. Current Stack Audited (${formatCurrency(result.currentMonthlyCost)}/mo | ${formatCurrency(
+      result.currentAnnualCost
+    )}/yr)`,
+    margin,
+    y
+  );
+  y += 6;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.5);
+  doc.setTextColor(51, 65, 85);
+
+  if (result.activeTools.length === 0) {
+    doc.text('• No individual tools selected.', margin + 2, y);
+    y += 6;
+  } else {
+    result.activeTools.forEach((tool) => {
+      doc.text(
+        `• ${tool.name}: ${formatCurrency(tool.monthlyPrice)}/mo (${formatCurrency(
+          tool.monthlyPrice * 12
+        )}/yr)`,
+        margin + 2,
+        y
+      );
+      y += 5.5;
+    });
+  }
+
+  y += 5;
+
+  doc.setTextColor(15, 23, 42);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.text(
+    `2. Recommended Lean Stack (${formatCurrency(result.leanMonthlyCost)}/mo | ${formatCurrency(
+      result.leanAnnualCost
+    )}/yr)`,
+    margin,
+    y
+  );
+  y += 6;
+
+  if (result.recommendedStacks.length === 0) {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.5);
+    doc.setTextColor(51, 65, 85);
+    doc.text('• Your selected tools have no overlapping consolidation rules.', margin + 2, y);
+    y += 8;
+  } else {
+    result.recommendedStacks.forEach((rec) => {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.setTextColor(15, 23, 42);
+      const priceLabel = rec.monthlyPrice === 0 ? '$0/mo (Free Tier)' : `${formatCurrency(rec.monthlyPrice)}/mo`;
+      doc.text(`• ${rec.name} — ${priceLabel}`, margin + 2, y);
+      y += 4.8;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(71, 85, 105);
+      doc.text(`  Replaces: ${rec.replacesToolNames.join(', ')}`, margin + 2, y);
+      y += 4.5;
+
+      doc.setTextColor(29, 78, 216);
+      doc.text(`  Direct Link: ${rec.affiliateUrl}`, margin + 2, y);
+      y += 6.5;
+    });
+  }
+
+  y += 3;
+
+  doc.setTextColor(15, 23, 42);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.text('3. Time ROI & US Tax Deduction Assumptions', margin, y);
+  y += 6;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.5);
+  doc.setTextColor(51, 65, 85);
+  doc.text(
+    `• Solopreneur Hourly Rate: ${formatCurrency(input.hourlyRate)}/hr | Est. Admin Time Reclaimed: ${
+      result.estimatedHoursSavedPerWeek
+    } hrs/week`,
+    margin + 2,
+    y
+  );
+  y += 5.5;
+  doc.text(
+    `• Estimated US Effective Tax Bracket: ${input.taxBracketPercent}% (Schedule C Software Business Expense)`,
+    margin + 2,
+    y
+  );
+  y += 8;
+
+  doc.setFillColor(241, 245, 249);
+  doc.roundedRect(margin, y, contentWidth, 16, 2, 2, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.5);
+  doc.setTextColor(15, 23, 42);
+  doc.text('Restore or Edit Your Interactive Stack Anytime:', margin + 4, y + 6);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(29, 78, 216);
+  const clippedUrl = shareUrl.length > 92 ? `${shareUrl.slice(0, 89)}...` : shareUrl;
+  doc.text(clippedUrl, margin + 4, y + 12);
+
+  const footerY = 274;
+  doc.setDrawColor(226, 232, 240);
+  doc.line(margin, footerY - 4, pageWidth - margin, footerY - 4);
+  doc.setFontSize(7.5);
+  doc.setTextColor(100, 116, 139);
+  doc.text(
+    'FTC Disclosure: Some links in this report are affiliate links. We may earn a commission at zero extra cost to you.',
+    margin,
+    footerY
+  );
+  doc.text(
+    'Tax Disclaimer: Deduction figures are estimates for informational purposes only. Consult a licensed CPA for IRS compliance.',
+    margin,
+    footerY + 4
+  );
+
+  doc.save(`Solopreneur-Stack-Audit-${new Date().toISOString().slice(0, 10)}.pdf`);
+}
