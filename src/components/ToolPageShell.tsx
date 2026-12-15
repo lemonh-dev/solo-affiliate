@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import SiteHeader from '@/components/SiteHeader';
 import { AffiliateCtaItem, buildAffiliateUrl } from '@/lib/tools-shared';
 
 interface ToolPageShellProps {
@@ -55,26 +56,35 @@ export default function ToolPageShell({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
+      <SiteHeader active="tools" />
+
       <nav
         aria-label="Breadcrumb navigation"
-        className="border-b border-slate-200 bg-white/95 backdrop-blur"
+        className="border-b border-slate-200 bg-[#F8FAFC]"
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 text-xs font-medium text-slate-600">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 text-xs font-medium text-slate-600">
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="font-bold text-[#0F172A] hover:text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+              className="hover:text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
             >
-              SoloStack.io
+              Home
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-slate-500">Free Solopreneur Tools</span>
+            <Link
+              href="/tools"
+              className="hover:text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+            >
+              Free Tools
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="truncate font-semibold text-[#0F172A]">{jsonLdName}</span>
           </div>
           <Link
             href={mainCalculatorUrl}
-            className="rounded-[6px] border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+            className="hidden text-xs font-semibold text-[#1D4ED8] hover:underline sm:inline-block"
           >
-            Main Stack Calculator →
+            Audit Full Stack →
           </Link>
         </div>
       </nav>

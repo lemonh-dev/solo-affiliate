@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CalculatorClientShell from '@/components/CalculatorClientShell';
+import SiteHeader from '@/components/SiteHeader';
 import { SOLOPRENEUR_NICHES } from '@/data/niches';
 
 export const metadata: Metadata = {
@@ -31,6 +32,8 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+
+      <SiteHeader active="home" />
 
       <header className="border-b border-slate-200 bg-white py-12">
         <div className="mx-auto max-w-6xl px-4 text-center">

@@ -10,6 +10,7 @@
 
 ## Primary Interactive Tools & Pages
 - [Main Subscription Bloat Calculator](https://solostack.io/): Interactive audit tool with shareable URL query state (?t=...&c=...&r=...&h=...&tx=...).
+- [Free Solopreneur Calculators Hub](https://solostack.io/tools/): Directory of all 8 free 2026 financial, pricing, and US Schedule C tax tools.
 - [Minimum Hourly Rate & Time ROI Calculator](https://solostack.io/tools/hourly-rate-roi-calculator/): Calculate minimum billable hourly rate and annual automation Time ROI (`Hours Saved/Week * 52 * Hourly Rate`).
 - [Email List Cost & Tier Break-Even Calculator](https://solostack.io/tools/email-list-cost-calculator/): Compare 2026 email pricing at 1K, 10K, and 25K+ subscribers across Kit, Beehiiv, MailerLite, and Mailchimp.
 - [Full-Time Salary to Freelance Rate Converter](https://solostack.io/tools/salary-to-freelance-rate/): Convert W-2 salary into 1099 hourly and day rates including 15.3% SE tax, health insurance, PTO, and software overhead.

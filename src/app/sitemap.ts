@@ -56,12 +56,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'scorp-tax-savings-estimator',
   ];
 
-  const toolRoutes: MetadataRoute.Sitemap = toolSlugs.map((slug) => ({
-    url: `${baseUrl}/tools/${slug}/`,
-    lastModified,
-    changeFrequency: 'weekly',
-    priority: 0.9,
-  }));
+  const toolRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/tools/`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    ...toolSlugs.map((slug) => ({
+      url: `${baseUrl}/tools/${slug}/`,
+      lastModified,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    })),
+  ];
 
   const nicheRoutes: MetadataRoute.Sitemap = SOLOPRENEUR_NICHES.map((niche) => ({
     url: `${baseUrl}/stack/${niche.slug}/`,
