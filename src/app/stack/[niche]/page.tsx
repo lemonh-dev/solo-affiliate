@@ -70,7 +70,7 @@ export default async function NicheStackPage({ params }: PageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--color-primary-navy)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -81,14 +81,14 @@ export default async function NicheStackPage({ params }: PageProps) {
       <header className="border-b border-slate-200 bg-white py-10">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/" className="text-xs font-semibold text-[#1D4ED8] hover:underline">
+            <Link href="/" className="text-xs font-semibold text-[var(--color-primary-navy)] hover:underline">
               ← Back to Full Calculator
             </Link>
             <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
               {niche.group}
             </span>
           </div>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--color-primary-navy)] sm:text-4xl">
             Best Lean Tech Stack for {niche.title} (2026)
           </h1>
           <p className="mt-3 max-w-3xl text-base text-slate-600">{niche.summary}</p>
@@ -104,7 +104,7 @@ export default async function NicheStackPage({ params }: PageProps) {
 
       <section className="mx-auto max-w-6xl space-y-6 px-4 pb-16">
         <div className="rounded-[12px] border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-bold text-[#0F172A]">{niche.faqQuestion}</h2>
+          <h2 className="text-lg font-bold text-[var(--color-primary-navy)]">{niche.faqQuestion}</h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-700">{niche.faqAnswer}</p>
         </div>
 
@@ -113,7 +113,7 @@ export default async function NicheStackPage({ params }: PageProps) {
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">
               Recommended Free Calculators for {niche.roleLabel}
             </h2>
-            <Link href="/tools" className="text-xs font-semibold text-[#1D4ED8] hover:underline">
+            <Link href="/tools" className="text-xs font-semibold text-[var(--color-primary-navy)] hover:underline">
               View All 8 Free Tools →
             </Link>
           </div>
@@ -122,20 +122,20 @@ export default async function NicheStackPage({ params }: PageProps) {
               <Link
                 key={tool.slug}
                 href={tool.href}
-                className="group flex flex-col justify-between rounded-[8px] border border-slate-200 p-4 transition-colors hover:border-[#1D4ED8] hover:bg-[#F8FAFC]"
+                className="group flex flex-col justify-between rounded-[8px] border border-slate-200 p-4 transition-colors hover:border-[var(--color-accent-gold-hover)] hover:bg-[var(--bg-canvas)]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-sm font-bold text-[#0F172A] group-hover:text-[#1D4ED8]">
+                    <p className="text-sm font-bold text-[var(--color-primary-navy)] group-hover:text-[var(--color-primary-navy-hover)]">
                       {tool.shortTitle}
                     </p>
-                    <span className="shrink-0 rounded bg-[#ECFDF5] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#047857]">
+                    <span className="shrink-0 rounded bg-[var(--bg-warm-ivory)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--color-savings)]">
                       {tool.badge}
                     </span>
                   </div>
                   <p className="mt-1.5 text-xs text-slate-600">{tool.description}</p>
                 </div>
-                <p className="mt-3 text-xs font-semibold text-[#1D4ED8]">Open Tool →</p>
+                <p className="mt-3 text-xs font-semibold text-[var(--color-primary-navy)]">Open Tool →</p>
               </Link>
             ))}
           </div>
@@ -151,9 +151,9 @@ export default async function NicheStackPage({ params }: PageProps) {
                 <Link
                   key={related.slug}
                   href={`/stack/${related.slug}`}
-                  className="rounded-[8px] border border-slate-200 p-3 text-xs transition-colors hover:border-[#1D4ED8] hover:bg-[#F8FAFC]"
+                  className="rounded-[8px] border border-slate-200 p-3 text-xs transition-colors hover:border-[var(--color-accent-gold-hover)] hover:bg-[var(--bg-canvas)]"
                 >
-                  <p className="font-bold text-[#0F172A]">{related.title} →</p>
+                  <p className="font-bold text-[var(--color-primary-navy)]">{related.title} →</p>
                   <p className="mt-1 line-clamp-2 text-slate-600">{related.summary}</p>
                 </Link>
               ))}

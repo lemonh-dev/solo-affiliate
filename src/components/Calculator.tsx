@@ -137,12 +137,12 @@ export default function Calculator({
   return (
     <section
       aria-label="Solopreneur Subscription Bloat Calculator"
-      className="mx-auto max-w-6xl px-4 py-8 text-[#0F172A]"
+      className="mx-auto max-w-6xl px-4 py-8 text-[var(--color-primary-navy)]"
     >
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="space-y-6 rounded-[12px] border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7">
+        <div className="space-y-6 rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-sm lg:col-span-7">
           <div>
-            <h2 className="text-xl font-bold tracking-tight text-[#0F172A]">
+            <h2 className="text-xl font-bold tracking-tight text-[var(--color-primary-navy)]">
               1. Select Your Current Software Subscriptions
             </h2>
             <p className="mt-1 text-sm text-slate-600">
@@ -160,10 +160,10 @@ export default function Calculator({
                   role="checkbox"
                   aria-checked={isSelected}
                   onClick={() => toggleTool(tool.id)}
-                  className={`flex items-center justify-between rounded-[8px] border p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                  className={`flex items-center justify-between rounded-[8px] border p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)] ${
                     isSelected
-                      ? 'border-[#0F172A] bg-[#F1F5F9] font-medium'
-                      : 'border-slate-200 bg-white hover:border-[#1D4ED8]'
+                      ? 'border-[var(--color-primary-navy)] bg-[var(--bg-warm-ivory)] font-medium'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--color-accent-gold-hover)]'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 text-sm">
@@ -171,7 +171,7 @@ export default function Calculator({
                       aria-hidden="true"
                       className={`flex h-4 w-4 items-center justify-center rounded border text-xs ${
                         isSelected
-                          ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                          ? 'border-[var(--color-primary-navy)] bg-[var(--color-primary-navy)] text-white'
                           : 'border-slate-400 bg-white'
                       }`}
                     >
@@ -205,7 +205,7 @@ export default function Calculator({
                       type="button"
                       aria-label={`Remove ${ct.name}`}
                       onClick={() => handleRemoveCustomTool(idx)}
-                      className="text-slate-500 hover:text-[#B91C1C] focus-visible:outline-none"
+                      className="text-slate-500 hover:text-[var(--color-bloat)] focus-visible:outline-none"
                     >
                       ×
                     </button>
@@ -230,7 +230,7 @@ export default function Calculator({
                 aria-label="Custom software name"
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
-                className="flex-1 rounded-[8px] border border-slate-300 px-3 py-2 text-sm focus:border-[#1D4ED8] focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]"
+                className="flex-1 rounded-[8px] border border-[var(--border-subtle)] px-3 py-2 text-sm focus:border-[var(--color-primary-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary-navy)]"
               />
               <input
                 type="number"
@@ -241,17 +241,17 @@ export default function Calculator({
                 step="1"
                 value={customPrice}
                 onChange={(e) => setCustomPrice(e.target.value)}
-                className="w-full rounded-[8px] border border-slate-300 px-3 py-2 font-mono text-sm tabular-nums focus:border-[#1D4ED8] focus:outline-none focus:ring-1 focus:ring-[#1D4ED8] sm:w-28"
+                className="w-full rounded-[8px] border border-[var(--border-subtle)] px-3 py-2 font-mono text-sm tabular-nums focus:border-[var(--color-primary-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary-navy)] sm:w-28"
               />
               <button
                 type="submit"
-                className="rounded-[8px] bg-[#0F172A] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                className="rounded-[8px] bg-[var(--color-primary-navy)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-primary-navy-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
               >
                 Add
               </button>
             </div>
             {customError && (
-              <p role="alert" className="mt-1.5 text-xs font-medium text-[#B91C1C]">
+              <p role="alert" className="mt-1.5 text-xs font-medium text-[var(--color-bloat)]">
                 {customError}
               </p>
             )}
@@ -260,10 +260,10 @@ export default function Calculator({
           <div className="grid grid-cols-1 gap-5 border-t border-slate-200 pt-5 sm:grid-cols-2">
             <div>
               <div className="flex items-center justify-between">
-                <label htmlFor="hourly-rate-slider" className="text-sm font-semibold text-[#0F172A]">
+                <label htmlFor="hourly-rate-slider" className="text-sm font-semibold text-[var(--color-primary-navy)]">
                   Your Hourly Rate
                 </label>
-                <span className="font-mono text-sm font-bold tabular-nums text-[#1D4ED8]">
+                <span className="font-mono text-sm font-bold tabular-nums text-[var(--color-primary-navy)]">
                   {formatUSD(hourlyRate)}/hr
                 </span>
               </div>
@@ -275,7 +275,7 @@ export default function Calculator({
                 step={5}
                 value={hourlyRate}
                 onChange={(e) => setHourlyRate(Number(e.target.value))}
-                className="mt-2 w-full accent-[#1D4ED8]"
+                className="mt-2 w-full accent-[var(--color-primary-navy)]"
               />
               <p className="mt-1 text-xs text-slate-500">
                 Est. admin time saved:{' '}
@@ -286,7 +286,7 @@ export default function Calculator({
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-[#0F172A]">
+              <label className="block text-sm font-semibold text-[var(--color-primary-navy)]">
                 Est. US Tax Bracket (Schedule C)
               </label>
               <div className="mt-2 grid grid-cols-3 gap-2" role="group" aria-label="Tax bracket">
@@ -296,10 +296,10 @@ export default function Calculator({
                     type="button"
                     aria-pressed={taxBracketPercent === bracket}
                     onClick={() => setTaxBracketPercent(bracket)}
-                    className={`rounded-[8px] border py-1.5 font-mono text-sm font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                    className={`rounded-[8px] border py-1.5 font-mono text-sm font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)] ${
                       taxBracketPercent === bracket
-                        ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                        : 'border-slate-300 bg-white text-slate-700 hover:border-[#1D4ED8]'
+                        ? 'border-[var(--color-primary-navy)] bg-[var(--color-primary-navy)] text-white'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-slate-700 hover:border-[var(--color-accent-gold-hover)]'
                     }`}
                   >
                     {bracket}%
@@ -317,15 +317,15 @@ export default function Calculator({
         </div>
 
         <div className="space-y-6 lg:col-span-5">
-          <div className="rounded-[12px] border border-emerald-200 bg-[#ECFDF5] p-6 shadow-sm">
+          <div className="rounded-[12px] border border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)] p-6 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#047857]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-primary-navy)]">
                 Annual Subscription Bloat Audit
               </span>
               <button
                 type="button"
                 onClick={handleCopyShareUrl}
-                className="rounded-[8px] border border-emerald-300 bg-white px-2.5 py-1 text-xs font-semibold text-[#047857] transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                className="rounded-[8px] border border-[var(--color-accent-gold)] bg-[var(--bg-card)] px-2.5 py-1 text-xs font-semibold text-[var(--color-primary-navy)] transition-colors hover:bg-[var(--color-accent-gold)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
               >
                 {copiedLink ? '✓ Link Copied!' : 'Share Stack URL'}
               </button>
@@ -338,7 +338,7 @@ export default function Calculator({
               </p>
             ) : result.isAlreadyLean ? (
               <div className="mt-4">
-                <p className="text-lg font-bold text-[#0F172A]">Your stack is already lean!</p>
+                <p className="text-lg font-bold text-[var(--color-primary-navy)]">Your stack is already lean!</p>
                 <p className="mt-1 text-sm text-slate-700">
                   Current spend: <strong className="font-mono">{formatUSD(result.currentMonthlyCost)}/mo</strong>.
                   You don&apos;t have overlapping subscriptions in our audit rules.
@@ -348,29 +348,29 @@ export default function Calculator({
               <>
                 <div className="mt-4">
                   <p className="text-sm font-medium text-slate-700">Direct Software Savings</p>
-                  <p className="font-mono text-4xl font-extrabold tracking-tight tabular-nums text-[#047857]">
+                  <p className="font-mono text-4xl font-extrabold tracking-tight tabular-nums text-[var(--color-savings)]">
                     {formatUSD(result.annualSoftwareSavings)}
                     <span className="text-base font-normal text-slate-600">/yr</span>
                   </p>
                   <p className="mt-1 text-xs text-slate-600">
-                    Current: <span className="font-mono line-through text-[#B91C1C]">{formatUSD(result.currentMonthlyCost)}/mo</span>{' '}
-                    → Lean Stack: <strong className="font-mono text-[#0F172A]">{formatUSD(result.leanMonthlyCost)}/mo</strong>
+                    Current: <span className="font-mono line-through text-[var(--color-bloat)]">{formatUSD(result.currentMonthlyCost)}/mo</span>{' '}
+                    → Lean Stack: <strong className="font-mono text-[var(--color-primary-navy)]">{formatUSD(result.leanMonthlyCost)}/mo</strong>
                   </p>
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-3 border-t border-emerald-200/80 pt-4">
-                  <div className="rounded-[8px] bg-white/80 p-3">
+                <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--color-accent-gold)]/40 pt-4">
+                  <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3">
                     <p className="text-xs text-slate-600">Hourly Rate ROI</p>
-                    <p className="mt-0.5 font-mono text-lg font-bold tabular-nums text-[#0F172A]">
+                    <p className="mt-0.5 font-mono text-lg font-bold tabular-nums text-[var(--color-primary-navy)]">
                       +{formatUSD(result.annualTimeValueSaved)}
                     </p>
                     <p className="text-[11px] text-slate-500">
                       {result.estimatedHoursSavedPerWeek}h/wk reclaimed
                     </p>
                   </div>
-                  <div className="rounded-[8px] bg-white/80 p-3">
+                  <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3">
                     <p className="text-xs text-slate-600">Est. Tax Write-Off</p>
-                    <p className="mt-0.5 font-mono text-lg font-bold tabular-nums text-[#0F172A]">
+                    <p className="mt-0.5 font-mono text-lg font-bold tabular-nums text-[var(--color-primary-navy)]">
                       +{formatUSD(result.estimatedAnnualTaxWriteOff)}
                     </p>
                     <p className="text-[11px] text-slate-500">
@@ -379,10 +379,10 @@ export default function Calculator({
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-[8px] bg-[#047857] px-4 py-2.5 text-white">
+                <div className="mt-4 rounded-[8px] bg-[var(--color-primary-navy)] px-4 py-2.5 text-white">
                   <div className="flex items-center justify-between text-sm">
                     <span className="font-medium">Total 1st-Year Value Impact:</span>
-                    <span className="font-mono text-lg font-extrabold tabular-nums">
+                    <span className="font-mono text-lg font-extrabold tabular-nums text-[var(--color-accent-gold)]">
                       {formatUSD(result.totalFirstYearImpact)}
                     </span>
                   </div>
@@ -397,12 +397,12 @@ export default function Calculator({
           </div>
 
           {result.recommendedStacks.length > 0 && (
-            <div className="rounded-[12px] border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="text-base font-bold text-[#0F172A]">
+            <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-sm">
+              <h3 className="text-base font-bold text-[var(--color-primary-navy)]">
                 Recommended Lean Tech Stack
               </h3>
 
-              <p className="mt-1.5 rounded bg-[#F1F5F9] px-2.5 py-1.5 text-[11px] leading-snug text-slate-600">
+              <p className="mt-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-warm-ivory)] px-2.5 py-1.5 text-[11px] leading-snug text-slate-700">
                 <strong>FTC Disclosure:</strong> Some links below are affiliate links. If you
                 upgrade through them, we may earn a commission at zero extra cost to you.
               </p>
@@ -411,14 +411,14 @@ export default function Calculator({
                 {result.recommendedStacks.map((rec) => (
                   <div
                     key={rec.id}
-                    className="rounded-[8px] border border-slate-200 p-3.5 transition-colors hover:border-slate-300"
+                    className="rounded-[8px] border border-[var(--border-subtle)] p-3.5 transition-colors hover:border-[var(--color-accent-gold-hover)]"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-sm font-bold text-[#0F172A]">{rec.name}</p>
+                        <p className="text-sm font-bold text-[var(--color-primary-navy)]">{rec.name}</p>
                         <p className="mt-0.5 text-xs text-slate-600">{rec.tagline}</p>
                       </div>
-                      <span className="shrink-0 rounded bg-emerald-50 px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-[#047857]">
+                      <span className="shrink-0 rounded border border-[var(--color-accent-gold)]/50 bg-[var(--bg-warm-ivory)] px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-[var(--color-savings)]">
                         {rec.monthlyPrice === 0 ? '$0 Free' : `${formatUSD(rec.monthlyPrice)}/mo`}
                       </span>
                     </div>
@@ -431,7 +431,7 @@ export default function Calculator({
                         href={rec.affiliateUrl}
                         target="_blank"
                         rel="nofollow sponsored noopener"
-                        className="inline-flex items-center rounded-[8px] bg-[#0F172A] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                        className="inline-flex items-center rounded-[8px] bg-[var(--color-primary-navy)] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-primary-navy-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
                       >
                         {rec.monthlyNetSavings > 0
                           ? `Switch & Save ${formatUSD(rec.monthlyNetSavings)}/mo →`
@@ -445,7 +445,7 @@ export default function Calculator({
               <button
                 type="button"
                 onClick={() => onOpenEmailGate?.(result, currentInput)}
-                className="mt-5 w-full rounded-[8px] border-2 border-[#0F172A] bg-white px-4 py-3 text-center text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#F1F5F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                className="mt-5 w-full rounded-[8px] border border-[var(--color-accent-gold-hover)] bg-[var(--color-accent-gold)] px-4 py-3 text-center text-sm font-bold text-[var(--color-primary-navy)] transition-colors hover:bg-[var(--color-accent-gold-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
               >
                 Export Audit Report (PDF) + Free Notion OS
               </button>

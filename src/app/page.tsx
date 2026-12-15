@@ -27,7 +27,7 @@ export default function HomePage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--color-primary-navy)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -35,12 +35,12 @@ export default function HomePage() {
 
       <SiteHeader active="home" />
 
-      <header className="border-b border-slate-200 bg-white py-12">
+      <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-card)] py-12">
         <div className="mx-auto max-w-6xl px-4 text-center">
-          <span className="inline-block rounded-full border border-emerald-200 bg-[#ECFDF5] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#047857]">
+          <span className="inline-block rounded-full border border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--color-primary-navy)]">
             2026 US Solopreneur Benchmark Tool • 100% Free
           </span>
-          <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl">
+          <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-[var(--color-primary-navy)] sm:text-5xl">
             Stop Paying Enterprise Prices for a One-Person Business
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-slate-600 sm:text-lg">
@@ -53,8 +53,8 @@ export default function HomePage() {
       <CalculatorClientShell placementSubId="home_main_calc" />
 
       <section className="mx-auto max-w-6xl px-4 pt-6">
-        <div className="rounded-[12px] border border-slate-200 bg-white p-8 shadow-sm">
-          <h2 className="text-xl font-bold text-[#0F172A]">
+        <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 shadow-sm">
+          <h2 className="text-xl font-bold text-[var(--color-primary-navy)]">
             Free 2026 Solopreneur Financial &amp; Tax Calculators (8 Tools)
           </h2>
           <p className="mt-1 text-sm text-slate-600">
@@ -107,9 +107,9 @@ export default function HomePage() {
               <Link
                 key={tool.href}
                 href={tool.href}
-                className="group rounded-[8px] border border-slate-200 p-4 transition-colors hover:border-[#1D4ED8] hover:bg-[#F8FAFC]"
+                className="group rounded-[8px] border border-[var(--border-subtle)] p-4 transition-colors hover:border-[var(--color-accent-gold-hover)] hover:bg-[var(--bg-warm-ivory)]"
               >
-                <p className="text-sm font-bold text-[#0F172A] group-hover:text-[#1D4ED8]">
+                <p className="text-sm font-bold text-[var(--color-primary-navy)] group-hover:text-[var(--color-primary-navy-hover)]">
                   {tool.title} →
                 </p>
                 <p className="mt-1 text-xs text-slate-600">{tool.desc}</p>
@@ -120,8 +120,8 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="rounded-[12px] border border-slate-200 bg-white p-8 shadow-sm">
-          <h2 className="text-xl font-bold text-[#0F172A]">
+        <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 shadow-sm">
+          <h2 className="text-xl font-bold text-[var(--color-primary-navy)]">
             Pre-Configured Lean Tech Stacks by Solo Business Model ({SOLOPRENEUR_NICHES.length} Niches)
           </h2>
           <p className="mt-1 text-sm text-slate-600">
@@ -138,9 +138,9 @@ export default function HomePage() {
                     <Link
                       key={niche.slug}
                       href={`/stack/${niche.slug}`}
-                      className="group rounded-[8px] border border-slate-200 p-4 transition-colors hover:border-[#1D4ED8] hover:bg-[#F8FAFC]"
+                      className="group rounded-[8px] border border-[var(--border-subtle)] p-4 transition-colors hover:border-[var(--color-accent-gold-hover)] hover:bg-[var(--bg-warm-ivory)]"
                     >
-                      <p className="font-bold text-[#0F172A] group-hover:text-[#1D4ED8]">
+                      <p className="font-bold text-[var(--color-primary-navy)] group-hover:text-[var(--color-primary-navy-hover)]">
                         {niche.title} →
                       </p>
                       <p className="mt-1 text-xs text-slate-600">{niche.summary}</p>
@@ -153,14 +153,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 bg-white py-10 text-xs text-slate-500">
+      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-card)] py-10 text-xs text-slate-500">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row">
           <p>© 2026 SoloStack.io. Independent software benchmarking for US solopreneurs.</p>
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-5 font-medium text-slate-600">
-            <Link href="/about" className="hover:text-[#0F172A]">About</Link>
-            <Link href="/contact" className="hover:text-[#0F172A]">Contact</Link>
-            <Link href="/privacy" className="hover:text-[#0F172A]">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-[#0F172A]">Terms &amp; FTC Disclosure</Link>
+            <Link href="/about" className="hover:text-[var(--color-primary-navy)]">About</Link>
+            <Link href="/contact" className="hover:text-[var(--color-primary-navy)]">Contact</Link>
+            <Link href="/privacy" className="hover:text-[var(--color-primary-navy)]">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[var(--color-primary-navy)]">Terms &amp; FTC Disclosure</Link>
           </nav>
         </div>
       </footer>

@@ -7,14 +7,14 @@ interface SiteHeaderProps {
 
 export default function SiteHeader({ active = 'home' }: SiteHeaderProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link
           href="/"
-          className="flex items-center gap-2 text-sm font-extrabold tracking-tight text-[#0F172A] hover:text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+          className="flex items-center gap-2 text-sm font-extrabold tracking-tight text-[var(--color-primary-navy)] hover:text-[var(--color-primary-navy-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
         >
           <span>SoloStack.io</span>
-          <span className="hidden rounded bg-[#ECFDF5] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#047857] sm:inline-block">
+          <span className="hidden rounded border border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--color-primary-navy)] sm:inline-block">
             2026
           </span>
         </Link>
@@ -22,28 +22,28 @@ export default function SiteHeader({ active = 'home' }: SiteHeaderProps) {
         <nav aria-label="Primary navigation" className="flex items-center gap-2 sm:gap-3">
           <Link
             href="/"
-            className={`rounded-[6px] px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+            className={`rounded-[6px] px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)] ${
               active === 'home'
-                ? 'bg-[#0F172A] text-white'
-                : 'text-slate-700 hover:bg-[#F1F5F9] hover:text-[#0F172A]'
+                ? 'bg-[var(--color-primary-navy)] text-white'
+                : 'text-slate-700 hover:bg-[var(--bg-warm-ivory)] hover:text-[var(--color-primary-navy)]'
             }`}
           >
             Stack Calculator
           </Link>
           <Link
             href="/tools"
-            className={`inline-flex items-center gap-1.5 rounded-[6px] px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+            className={`inline-flex items-center gap-1.5 rounded-[6px] px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)] ${
               active === 'tools'
-                ? 'bg-[#0F172A] text-white'
-                : 'border border-slate-300 bg-white text-[#0F172A] hover:border-[#1D4ED8] hover:text-[#1D4ED8]'
+                ? 'bg-[var(--color-primary-navy)] text-white'
+                : 'border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--color-primary-navy)] hover:border-[var(--color-accent-gold-hover)] hover:bg-[var(--bg-warm-ivory)]'
             }`}
           >
             <span>Free Tools</span>
             <span
               className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                 active === 'tools'
-                  ? 'bg-emerald-500/20 text-emerald-200'
-                  : 'bg-[#ECFDF5] text-[#047857]'
+                  ? 'bg-[var(--color-accent-gold)] text-[var(--color-primary-navy)]'
+                  : 'bg-[var(--bg-warm-ivory)] text-[var(--color-savings)] border border-[var(--color-accent-gold)]/50'
               }`}
             >
               8

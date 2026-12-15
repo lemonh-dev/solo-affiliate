@@ -1,18 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #F8FAFC;
-  --bg-card: #FFFFFF;
+  /* Lemonh Core Brand Tokens */
+  --color-primary-navy: #2B2B56;        /* Primary CTA, active cards, headings, PDF header */
+  --color-primary-navy-hover: #202042;  /* Primary button hover */
+  --color-accent-gold: #D6B76C;         /* Hero badge, borders, PDF export CTA, accent rules */
+  --color-accent-gold-hover: #C5A456;   /* Gold CTA & card border hover */
+
+  /* Academic & Financial Surface Hierarchy */
+  --bg-canvas: #F8FAFC;                 /* Page background */
+  --bg-card: #FFFFFF;                   /* Interactive panels & legal containers */
+  --bg-warm-ivory: #FDFBF7;             /* Audit summary card & disclosure callouts */
+  --border-subtle: #E2E8F0;             /* Default card border */
+
+  /* Semantic Financial States (WCAG 2.2 AA Compliant >= 4.5:1) */
+  --color-savings: #047857;             /* Net annual savings figure (~5.2:1 on #FDFBF7) */
+  --color-bloat: #B91C1C;               /* Bloated spend strike-through & validation errors */
+
+  /* Supporting Surface Tokens */
   --bg-subtle: #F1F5F9;
-  --color-primary: #0F172A;
-  --color-primary-hover: #1E293B;
-  --color-savings: #047857;
   --color-savings-bg: #ECFDF5;
-  --color-bloat: #B91C1C;
-  --color-accent: #1D4ED8;
 }
 
 body {
   background-color: var(--bg-canvas);
-  color: var(--color-primary);
+  color: var(--color-primary-navy);
 }

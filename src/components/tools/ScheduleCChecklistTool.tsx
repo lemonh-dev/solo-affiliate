@@ -137,7 +137,7 @@ export default function ScheduleCChecklistTool() {
           <div>
             <label
               htmlFor="niche-select"
-              className="block text-sm font-semibold text-[#0F172A]"
+              className="block text-sm font-semibold text-[var(--color-primary-navy)]"
             >
               Select Your Solo Profession (40 Niches)
             </label>
@@ -145,7 +145,7 @@ export default function ScheduleCChecklistTool() {
               id="niche-select"
               value={nicheSlug}
               onChange={(e) => handleNicheChange(e.target.value)}
-              className="mt-1.5 w-full rounded-[8px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]"
+              className="mt-1.5 w-full rounded-[8px] border border-slate-300 bg-white px-3 py-2 text-sm text-[var(--color-primary-navy)] focus:border-[var(--color-primary-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary-navy)]"
             >
               {SOLOPRENEUR_NICHES.map((niche) => (
                 <option key={niche.slug} value={niche.slug}>
@@ -156,7 +156,7 @@ export default function ScheduleCChecklistTool() {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-[#0F172A]">
+            <label className="block text-sm font-semibold text-[var(--color-primary-navy)]">
               Est. Marginal Tax Bracket
             </label>
             <div className="mt-1.5 grid grid-cols-3 gap-2" role="group" aria-label="Tax bracket">
@@ -166,10 +166,10 @@ export default function ScheduleCChecklistTool() {
                   type="button"
                   aria-pressed={taxBracketPercent === bracket}
                   onClick={() => setTaxBracketPercent(bracket)}
-                  className={`rounded-[8px] border py-2 font-mono text-sm font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                  className={`rounded-[8px] border py-2 font-mono text-sm font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)] ${
                     taxBracketPercent === bracket
-                      ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                      : 'border-slate-300 bg-white text-slate-700 hover:border-[#1D4ED8]'
+                      ? 'border-[var(--color-primary-navy)] bg-[var(--color-primary-navy)] text-white'
+                      : 'border-slate-300 bg-white text-slate-700 hover:border-[var(--color-accent-gold-hover)]'
                   }`}
                 >
                   {bracket}%
@@ -187,7 +187,7 @@ export default function ScheduleCChecklistTool() {
                 key={def.id}
                 className={`flex flex-col justify-between gap-3 rounded-[8px] border p-4 transition-colors sm:flex-row sm:items-center ${
                   state.enabled
-                    ? 'border-[#047857]/40 bg-[#ECFDF5]/40'
+                    ? 'border-[var(--color-savings)]/40 bg-[var(--bg-warm-ivory)]/40'
                     : 'border-slate-200 bg-slate-50/50 opacity-75'
                 }`}
               >
@@ -196,11 +196,11 @@ export default function ScheduleCChecklistTool() {
                     type="checkbox"
                     checked={state.enabled}
                     onChange={() => toggleLine(def.id)}
-                    className="mt-1 h-4 w-4 accent-[#047857]"
+                    className="mt-1 h-4 w-4 accent-[var(--color-savings)]"
                   />
                   <div>
-                    <p className="text-sm font-bold text-[#0F172A]">
-                      <span className="font-mono text-[#1D4ED8]">{def.lineNumber}</span> —{' '}
+                    <p className="text-sm font-bold text-[var(--color-primary-navy)]">
+                      <span className="font-mono text-[var(--color-primary-navy)]">{def.lineNumber}</span> â€”{' '}
                       {def.label}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-600">{def.description}</p>
@@ -218,7 +218,7 @@ export default function ScheduleCChecklistTool() {
                     disabled={!state.enabled}
                     value={state.annualSpend}
                     onChange={(e) => updateSpend(def.id, Number(e.target.value))}
-                    className="w-28 rounded-[8px] border border-slate-300 bg-white px-2.5 py-1.5 text-right font-mono text-sm tabular-nums text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none focus:ring-1 focus:ring-[#1D4ED8] disabled:bg-slate-100"
+                    className="w-28 rounded-[8px] border border-slate-300 bg-white px-2.5 py-1.5 text-right font-mono text-sm tabular-nums text-[var(--color-primary-navy)] focus:border-[var(--color-primary-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary-navy)] disabled:bg-slate-100"
                   />
                 </div>
               </div>
@@ -228,25 +228,25 @@ export default function ScheduleCChecklistTool() {
       </div>
 
       <div className="space-y-5 lg:col-span-4">
-        <div className="rounded-[12px] border border-emerald-200 bg-[#ECFDF5] p-6 shadow-sm">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#047857]">
+        <div className="rounded-[12px] border border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)] p-6 shadow-sm">
+          <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-savings)]">
             {selectedNiche?.roleLabel || 'Solopreneur'} Write-Off Potential
           </span>
 
           <div className="mt-4">
             <p className="text-sm font-medium text-slate-700">Total Deductible Expenses</p>
-            <p className="font-mono text-4xl font-extrabold tracking-tight tabular-nums text-[#047857]">
+            <p className="font-mono text-4xl font-extrabold tracking-tight tabular-nums text-[var(--color-savings)]">
               {formatUSD(result.totalDeductibleAmount, 2)}
             </p>
             <p className="mt-1 text-xs text-slate-600">
-              {result.enabledLineCount} Schedule C lines active • Gross spend:{' '}
+              {result.enabledLineCount} Schedule C lines active â€¢ Gross spend:{' '}
               <span className="font-mono">{formatUSD(result.totalGrossSpend)}</span>
             </p>
           </div>
 
           <div className="mt-4 rounded-[8px] bg-white/90 p-4">
             <p className="text-xs text-slate-600">Est. Tax Cash Saved ({taxBracketPercent}%)</p>
-            <p className="mt-0.5 font-mono text-2xl font-extrabold tabular-nums text-[#0F172A]">
+            <p className="mt-0.5 font-mono text-2xl font-extrabold tabular-nums text-[var(--color-primary-navy)]">
               +{formatUSD(result.estimatedTaxSavings, 2)}
             </p>
             <p className="mt-1 text-[11px] text-slate-500">
@@ -257,9 +257,9 @@ export default function ScheduleCChecklistTool() {
           <button
             type="button"
             onClick={() => setIsPdfModalOpen(true)}
-            className="mt-5 w-full rounded-[8px] border-2 border-[#0F172A] bg-white px-4 py-3 text-center text-sm font-bold text-[#0F172A] transition-colors hover:bg-[#F1F5F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+            className="mt-5 w-full rounded-[8px] border-2 border-[var(--color-primary-navy)] bg-white px-4 py-3 text-center text-sm font-bold text-[var(--color-primary-navy)] transition-colors hover:bg-[#F1F5F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
           >
-            {pdfDownloaded ? '✓ Checklist PDF Downloaded (Export Again)' : 'Download Checklist PDF'}
+            {pdfDownloaded ? 'âœ“ Checklist PDF Downloaded (Export Again)' : 'Download Checklist PDF'}
           </button>
         </div>
       </div>
@@ -269,20 +269,20 @@ export default function ScheduleCChecklistTool() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="checklist-pdf-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-primary-navy)]/60 p-4"
         >
           <div className="w-full max-w-md rounded-[12px] bg-white p-6 shadow-xl">
             <div className="flex items-start justify-between">
-              <h3 id="checklist-pdf-title" className="text-lg font-bold text-[#0F172A]">
+              <h3 id="checklist-pdf-title" className="text-lg font-bold text-[var(--color-primary-navy)]">
                 Download Your 2026 Schedule C Checklist PDF
               </h3>
               <button
                 type="button"
                 onClick={() => setIsPdfModalOpen(false)}
                 aria-label="Close modal"
-                className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-[var(--color-primary-navy)]"
               >
-                ✕
+                âœ•
               </button>
             </div>
             <p className="mt-1 text-xs text-slate-600">
@@ -300,7 +300,7 @@ export default function ScheduleCChecklistTool() {
                 aria-hidden="true"
               />
               <div>
-                <label htmlFor="checklist-email" className="block text-xs font-semibold text-[#0F172A]">
+                <label htmlFor="checklist-email" className="block text-xs font-semibold text-[var(--color-primary-navy)]">
                   Email Address
                 </label>
                 <input
@@ -310,19 +310,19 @@ export default function ScheduleCChecklistTool() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@yourdomain.com"
-                  className="mt-1 w-full rounded-[8px] border border-slate-300 px-3 py-2 text-sm text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]"
+                  className="mt-1 w-full rounded-[8px] border border-slate-300 px-3 py-2 text-sm text-[var(--color-primary-navy)] focus:border-[var(--color-primary-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary-navy)]"
                 />
               </div>
               {pdfError && (
-                <p role="alert" className="text-xs font-medium text-[#B91C1C]">
+                <p role="alert" className="text-xs font-medium text-[var(--color-bloat)]">
                   {pdfError}
                 </p>
               )}
               <button
                 type="submit"
-                className="w-full rounded-[8px] bg-[#047857] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-800"
+                className="w-full rounded-[8px] bg-[var(--color-savings)] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-800"
               >
-                Generate &amp; Download PDF →
+                Generate &amp; Download PDF â†’
               </button>
             </form>
           </div>

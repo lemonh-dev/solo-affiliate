@@ -23,7 +23,7 @@ export default function SCorpTaxSavingsTool() {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       <div className="space-y-6 rounded-[12px] border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7">
         <div>
-          <h2 className="text-lg font-bold text-[#0F172A]">
+          <h2 className="text-lg font-bold text-[var(--color-primary-navy)]">
             1. Annual Net Profit &amp; S-Corp Salary Split
           </h2>
           <p className="mt-1 text-sm text-slate-600">
@@ -37,7 +37,7 @@ export default function SCorpTaxSavingsTool() {
           <div>
             <label
               htmlFor="annual-net-profit"
-              className="block text-sm font-semibold text-[#0F172A]"
+              className="block text-sm font-semibold text-[var(--color-primary-navy)]"
             >
               Annual Business Net Profit ($)
             </label>
@@ -51,14 +51,14 @@ export default function SCorpTaxSavingsTool() {
               onChange={(e) =>
                 setAnnualNetProfit(Math.max(0, Math.min(5000000, Number(e.target.value) || 0)))
               }
-              className="mt-1.5 w-full rounded-[8px] border border-slate-300 px-3 py-2 font-mono text-sm tabular-nums text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]"
+              className="mt-1.5 w-full rounded-[8px] border border-slate-300 px-3 py-2 font-mono text-sm tabular-nums text-[var(--color-primary-navy)] focus:border-[var(--color-primary-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary-navy)]"
             />
           </div>
 
           <div>
             <label
               htmlFor="reasonable-salary"
-              className="block text-sm font-semibold text-[#0F172A]"
+              className="block text-sm font-semibold text-[var(--color-primary-navy)]"
             >
               S-Corp Reasonable W-2 Salary ($)
             </label>
@@ -72,7 +72,7 @@ export default function SCorpTaxSavingsTool() {
               onChange={(e) =>
                 setReasonableSalary(Math.max(0, Math.min(5000000, Number(e.target.value) || 0)))
               }
-              className="mt-1.5 w-full rounded-[8px] border border-slate-300 px-3 py-2 font-mono text-sm tabular-nums text-[#0F172A] focus:border-[#1D4ED8] focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]"
+              className="mt-1.5 w-full rounded-[8px] border border-slate-300 px-3 py-2 font-mono text-sm tabular-nums text-[var(--color-primary-navy)] focus:border-[var(--color-primary-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary-navy)]"
             />
             <p className="mt-1 text-xs text-slate-500">
               Must reflect IRS fair market pay for your role.
@@ -83,11 +83,11 @@ export default function SCorpTaxSavingsTool() {
             <div className="flex items-center justify-between">
               <label
                 htmlFor="scorp-admin"
-                className="text-sm font-semibold text-[#0F172A]"
+                className="text-sm font-semibold text-[var(--color-primary-navy)]"
               >
                 Annual S-Corp Payroll, Accounting &amp; Form 1120-S Overhead
               </label>
-              <span className="font-mono text-sm font-bold tabular-nums text-[#B91C1C]">
+              <span className="font-mono text-sm font-bold tabular-nums text-[var(--color-bloat)]">
                 {formatUSD(sCorpAdminCostAnnual)}/yr
               </span>
             </div>
@@ -99,7 +99,7 @@ export default function SCorpTaxSavingsTool() {
               step={250}
               value={sCorpAdminCostAnnual}
               onChange={(e) => setSCorpAdminCostAnnual(Number(e.target.value))}
-              className="mt-2 w-full accent-[#1D4ED8]"
+              className="mt-2 w-full accent-[var(--color-primary-navy)]"
             />
           </div>
         </div>
@@ -109,13 +109,13 @@ export default function SCorpTaxSavingsTool() {
         <div
           className={`rounded-[12px] border p-6 shadow-sm ${
             result.isSCorpWorthwhile
-              ? 'border-emerald-200 bg-[#ECFDF5]'
+              ? 'border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)]'
               : 'border-amber-200 bg-amber-50'
           }`}
         >
           <span
             className={`text-xs font-bold uppercase tracking-wider ${
-              result.isSCorpWorthwhile ? 'text-[#047857]' : 'text-amber-800'
+              result.isSCorpWorthwhile ? 'text-[var(--color-savings)]' : 'text-amber-800'
             }`}
           >
             {result.isSCorpWorthwhile
@@ -127,7 +127,7 @@ export default function SCorpTaxSavingsTool() {
             <p className="text-sm font-medium text-slate-700">Net Annual Savings (After Admin)</p>
             <p
               className={`font-mono text-4xl font-extrabold tracking-tight tabular-nums ${
-                result.isSCorpWorthwhile ? 'text-[#047857]' : 'text-[#B91C1C]'
+                result.isSCorpWorthwhile ? 'text-[var(--color-savings)]' : 'text-[var(--color-bloat)]'
               }`}
             >
               {result.netAnnualSavings >= 0 ? '+' : ''}
@@ -144,7 +144,7 @@ export default function SCorpTaxSavingsTool() {
           <div className="mt-5 space-y-2.5 rounded-[8px] border border-slate-200 bg-white/90 p-4 text-xs">
             <div className="flex justify-between">
               <span className="text-slate-600">Sole Prop SE Tax (15.3% on 92.35%)</span>
-              <span className="font-mono font-bold tabular-nums text-[#B91C1C]">
+              <span className="font-mono font-bold tabular-nums text-[var(--color-bloat)]">
                 {formatUSD(result.solePropSeTax, 2)}
               </span>
             </div>
@@ -152,19 +152,19 @@ export default function SCorpTaxSavingsTool() {
               <span className="text-slate-600">
                 S-Corp FICA Tax (on {formatUSD(result.effectiveReasonableSalary)} W-2)
               </span>
-              <span className="font-mono font-bold tabular-nums text-[#0F172A]">
+              <span className="font-mono font-bold tabular-nums text-[var(--color-primary-navy)]">
                 {formatUSD(result.sCorpFicaTax, 2)}
               </span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-600">Gross FICA Tax Reduction</span>
-              <span className="font-mono font-bold tabular-nums text-[#047857]">
+              <span className="font-mono font-bold tabular-nums text-[var(--color-savings)]">
                 +{formatUSD(result.grossFicaTaxSavings, 2)}
               </span>
             </div>
             <div className="flex justify-between border-t border-slate-200 pt-2">
               <span className="text-slate-600">Less S-Corp Payroll &amp; CPA Admin</span>
-              <span className="font-mono font-semibold tabular-nums text-[#B91C1C]">
+              <span className="font-mono font-semibold tabular-nums text-[var(--color-bloat)]">
                 -{formatUSD(result.sCorpAdminCostAnnual, 2)}
               </span>
             </div>

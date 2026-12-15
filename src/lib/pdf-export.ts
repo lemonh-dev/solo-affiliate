@@ -22,8 +22,10 @@ export async function generateAuditPdfReport(
   const contentWidth = pageWidth - margin * 2;
   let y = 18;
 
-  doc.setFillColor(15, 23, 42);
+  doc.setFillColor(43, 43, 86);
   doc.rect(0, 0, pageWidth, 34, 'F');
+  doc.setFillColor(214, 183, 108);
+  doc.rect(0, 34, pageWidth, 1.5, 'F');
 
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
@@ -32,7 +34,7 @@ export async function generateAuditPdfReport(
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
-  doc.setTextColor(203, 213, 225);
+  doc.setTextColor(214, 183, 108);
   const preparedFor = firstName?.trim() ? `Prepared for: ${firstName.trim()} | ` : '';
   const dateStr = new Date().toLocaleDateString('en-US', {
     year: 'numeric',
@@ -43,8 +45,8 @@ export async function generateAuditPdfReport(
 
   y = 44;
 
-  doc.setFillColor(236, 253, 245);
-  doc.setDrawColor(167, 243, 208);
+  doc.setFillColor(253, 251, 247);
+  doc.setDrawColor(214, 183, 108);
   doc.roundedRect(margin, y, contentWidth, 34, 3, 3, 'FD');
 
   doc.setTextColor(4, 120, 87);
@@ -68,7 +70,7 @@ export async function generateAuditPdfReport(
 
   y += 44;
 
-  doc.setTextColor(15, 23, 42);
+  doc.setTextColor(43, 43, 86);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(12);
   doc.text(
@@ -102,7 +104,7 @@ export async function generateAuditPdfReport(
 
   y += 5;
 
-  doc.setTextColor(15, 23, 42);
+  doc.setTextColor(43, 43, 86);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(12);
   doc.text(
@@ -124,7 +126,7 @@ export async function generateAuditPdfReport(
     result.recommendedStacks.forEach((rec) => {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
-      doc.setTextColor(15, 23, 42);
+      doc.setTextColor(43, 43, 86);
       const priceLabel = rec.monthlyPrice === 0 ? '$0/mo (Free Tier)' : `${formatCurrency(rec.monthlyPrice)}/mo`;
       doc.text(`• ${rec.name} — ${priceLabel}`, margin + 2, y);
       y += 4.8;
@@ -135,7 +137,7 @@ export async function generateAuditPdfReport(
       doc.text(`  Replaces: ${rec.replacesToolNames.join(', ')}`, margin + 2, y);
       y += 4.5;
 
-      doc.setTextColor(29, 78, 216);
+      doc.setTextColor(43, 43, 86);
       doc.text(`  Direct Link: ${rec.affiliateUrl}`, margin + 2, y);
       y += 6.5;
     });
@@ -143,7 +145,7 @@ export async function generateAuditPdfReport(
 
   y += 3;
 
-  doc.setTextColor(15, 23, 42);
+  doc.setTextColor(43, 43, 86);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(12);
   doc.text('3. Time ROI & US Tax Deduction Assumptions', margin, y);
@@ -167,14 +169,15 @@ export async function generateAuditPdfReport(
   );
   y += 8;
 
-  doc.setFillColor(241, 245, 249);
-  doc.roundedRect(margin, y, contentWidth, 16, 2, 2, 'F');
+  doc.setFillColor(253, 251, 247);
+  doc.setDrawColor(226, 232, 240);
+  doc.roundedRect(margin, y, contentWidth, 16, 2, 2, 'FD');
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8.5);
-  doc.setTextColor(15, 23, 42);
+  doc.setTextColor(43, 43, 86);
   doc.text('Restore or Edit Your Interactive Stack Anytime:', margin + 4, y + 6);
   doc.setFont('helvetica', 'normal');
-  doc.setTextColor(29, 78, 216);
+  doc.setTextColor(43, 43, 86);
   const clippedUrl = shareUrl.length > 92 ? `${shareUrl.slice(0, 89)}...` : shareUrl;
   doc.text(clippedUrl, margin + 4, y + 12);
 

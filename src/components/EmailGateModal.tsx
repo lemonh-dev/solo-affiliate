@@ -118,42 +118,42 @@ export default function EmailGateModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="email-gate-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#2B2B56]/60 p-4 backdrop-blur-xs"
     >
-      <div className="relative w-full max-w-md rounded-[12px] border border-slate-200 bg-white p-6 shadow-xl">
+      <div className="relative w-full max-w-md rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-xl">
         <button
           type="button"
           aria-label="Close modal"
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+          className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
         >
           ✕
         </button>
 
         {status === 'success' ? (
           <div className="py-4 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#ECFDF5] text-xl font-bold text-[#047857]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)] text-xl font-bold text-[var(--color-savings)]">
               ✓
             </div>
-            <h3 id="email-gate-title" className="mt-4 text-xl font-bold text-[#0F172A]">
+            <h3 id="email-gate-title" className="mt-4 text-xl font-bold text-[var(--color-primary-navy)]">
               Your PDF Audit Is Downloading!
             </h3>
             <p className="mt-2 text-sm text-slate-600">
               We also sent your <strong>Solopreneur OS Notion Template + 5 Make Blueprints</strong>{' '}
-              to <strong className="text-[#0F172A]">{email}</strong>.
+              to <strong className="text-[var(--color-primary-navy)]">{email}</strong>.
             </p>
             <div className="mt-6 flex flex-col gap-2.5">
               <button
                 type="button"
                 onClick={handleFallbackPdfDownload}
-                className="w-full rounded-[8px] border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0F172A] hover:bg-[#F1F5F9]"
+                className="w-full rounded-[8px] border border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)] px-4 py-2.5 text-sm font-semibold text-[var(--color-primary-navy)] hover:bg-[var(--color-accent-gold)]/20"
               >
                 Download PDF Again
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full rounded-[8px] bg-[#0F172A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1E293B]"
+                className="w-full rounded-[8px] bg-[var(--color-primary-navy)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-primary-navy-hover)]"
               >
                 Back to Calculator
               </button>
@@ -161,10 +161,10 @@ export default function EmailGateModal({
           </div>
         ) : (
           <>
-            <span className="inline-block rounded bg-[#ECFDF5] px-2.5 py-0.5 text-xs font-bold text-[#047857]">
+            <span className="inline-block rounded border border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-primary-navy)]">
               FREE PDF + TEMPLATE VAULT
             </span>
-            <h3 id="email-gate-title" className="mt-2.5 text-xl font-bold text-[#0F172A]">
+            <h3 id="email-gate-title" className="mt-2.5 text-xl font-bold text-[var(--color-primary-navy)]">
               Export Your Custom Stack Audit
             </h3>
             <p className="mt-1.5 text-sm text-slate-600">
@@ -196,7 +196,7 @@ export default function EmailGateModal({
                   placeholder="you@yourdomain.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="mt-1 w-full rounded-[8px] border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
+                  className="mt-1 w-full rounded-[8px] border border-[var(--border-subtle)] px-3.5 py-2.5 text-sm focus:border-[var(--color-primary-navy)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-navy)]/20"
                 />
               </div>
 
@@ -210,12 +210,12 @@ export default function EmailGateModal({
                   placeholder="Alex"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
-                  className="mt-1 w-full rounded-[8px] border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20"
+                  className="mt-1 w-full rounded-[8px] border border-[var(--border-subtle)] px-3.5 py-2.5 text-sm focus:border-[var(--color-primary-navy)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-navy)]/20"
                 />
               </div>
 
               {errorMessage && (
-                <div role="alert" className="rounded-[8px] bg-red-50 p-3 text-xs text-[#B91C1C]">
+                <div role="alert" className="rounded-[8px] bg-red-50 p-3 text-xs text-[var(--color-bloat)]">
                   <p>{errorMessage}</p>
                   {status === 'error' && (
                     <button
@@ -232,7 +232,7 @@ export default function EmailGateModal({
               <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="w-full rounded-[8px] bg-[#0F172A] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                className="w-full rounded-[8px] bg-[var(--color-accent-gold)] px-4 py-3 text-sm font-bold text-[var(--color-primary-navy)] transition-colors hover:bg-[var(--color-accent-gold-hover)] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
               >
                 {status === 'submitting'
                   ? 'Generating PDF & Sending...'

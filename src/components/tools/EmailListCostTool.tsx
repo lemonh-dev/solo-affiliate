@@ -26,7 +26,7 @@ export default function EmailListCostTool() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="space-y-6 rounded-[12px] border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7">
           <div>
-            <h2 className="text-lg font-bold text-[#0F172A]">
+            <h2 className="text-lg font-bold text-[var(--color-primary-navy)]">
               1. Subscriber List Size &amp; Automation Needs
             </h2>
             <p className="mt-1 text-sm text-slate-600">
@@ -40,11 +40,11 @@ export default function EmailListCostTool() {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="current-subs"
-                  className="text-sm font-semibold text-[#0F172A]"
+                  className="text-sm font-semibold text-[var(--color-primary-navy)]"
                 >
                   Current Subscribers
                 </label>
-                <span className="font-mono text-sm font-bold tabular-nums text-[#1D4ED8]">
+                <span className="font-mono text-sm font-bold tabular-nums text-[var(--color-primary-navy)]">
                   {currentSubscribers.toLocaleString('en-US')}
                 </span>
               </div>
@@ -56,7 +56,7 @@ export default function EmailListCostTool() {
                 step={500}
                 value={currentSubscribers}
                 onChange={(e) => setCurrentSubscribers(Number(e.target.value))}
-                className="mt-2 w-full accent-[#1D4ED8]"
+                className="mt-2 w-full accent-[var(--color-primary-navy)]"
               />
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {SUBSCRIBER_PRESETS.map((preset) => (
@@ -66,7 +66,7 @@ export default function EmailListCostTool() {
                     onClick={() => setCurrentSubscribers(preset)}
                     className={`rounded px-2 py-0.5 font-mono text-xs font-semibold tabular-nums transition-colors ${
                       currentSubscribers === preset
-                        ? 'bg-[#0F172A] text-white'
+                        ? 'bg-[var(--color-primary-navy)] text-white'
                         : 'bg-[#F1F5F9] text-slate-700 hover:bg-slate-200'
                     }`}
                   >
@@ -80,11 +80,11 @@ export default function EmailListCostTool() {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="projected-subs"
-                  className="text-sm font-semibold text-[#0F172A]"
+                  className="text-sm font-semibold text-[var(--color-primary-navy)]"
                 >
                   12-Month Projected List
                 </label>
-                <span className="font-mono text-sm font-bold tabular-nums text-[#047857]">
+                <span className="font-mono text-sm font-bold tabular-nums text-[var(--color-savings)]">
                   {projectedSubscribers.toLocaleString('en-US')}
                 </span>
               </div>
@@ -96,7 +96,7 @@ export default function EmailListCostTool() {
                 step={500}
                 value={projectedSubscribers}
                 onChange={(e) => setProjectedSubscribers(Number(e.target.value))}
-                className="mt-2 w-full accent-[#047857]"
+                className="mt-2 w-full accent-[var(--color-savings)]"
               />
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {SUBSCRIBER_PRESETS.map((preset) => (
@@ -106,7 +106,7 @@ export default function EmailListCostTool() {
                     onClick={() => setProjectedSubscribers(preset)}
                     className={`rounded px-2 py-0.5 font-mono text-xs font-semibold tabular-nums transition-colors ${
                       projectedSubscribers === preset
-                        ? 'bg-[#047857] text-white'
+                        ? 'bg-[var(--color-savings)] text-white'
                         : 'bg-[#F1F5F9] text-slate-700 hover:bg-slate-200'
                     }`}
                   >
@@ -118,16 +118,16 @@ export default function EmailListCostTool() {
           </div>
 
           <div className="border-t border-slate-200 pt-5">
-            <p className="text-sm font-semibold text-[#0F172A]">Workflow Requirement</p>
+            <p className="text-sm font-semibold text-[var(--color-primary-navy)]">Workflow Requirement</p>
             <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2" role="group" aria-label="Workflow requirement">
               <button
                 type="button"
                 aria-pressed={!needsAutomation}
                 onClick={() => setNeedsAutomation(false)}
-                className={`rounded-[8px] border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                className={`rounded-[8px] border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)] ${
                   !needsAutomation
-                    ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                    : 'border-slate-300 bg-white text-slate-700 hover:border-[#1D4ED8]'
+                    ? 'border-[var(--color-primary-navy)] bg-[var(--color-primary-navy)] text-white'
+                    : 'border-slate-300 bg-white text-slate-700 hover:border-[var(--color-accent-gold-hover)]'
                 }`}
               >
                 <p className="text-sm font-bold">Broadcasts Only</p>
@@ -143,10 +143,10 @@ export default function EmailListCostTool() {
                 type="button"
                 aria-pressed={needsAutomation}
                 onClick={() => setNeedsAutomation(true)}
-                className={`rounded-[8px] border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
+                className={`rounded-[8px] border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)] ${
                   needsAutomation
-                    ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                    : 'border-slate-300 bg-white text-slate-700 hover:border-[#1D4ED8]'
+                    ? 'border-[var(--color-primary-navy)] bg-[var(--color-primary-navy)] text-white'
+                    : 'border-slate-300 bg-white text-slate-700 hover:border-[var(--color-accent-gold-hover)]'
                 }`}
               >
                 <p className="text-sm font-bold">Email Sequences &amp; Automation</p>
@@ -162,33 +162,33 @@ export default function EmailListCostTool() {
           </div>
         </div>
 
-        <div className="rounded-[12px] border border-emerald-200 bg-[#ECFDF5] p-6 shadow-sm lg:col-span-5">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#047857]">
+        <div className="rounded-[12px] border border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)] p-6 shadow-sm lg:col-span-5">
+          <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-savings)]">
             Tier Break-Even Analysis
           </span>
           <div className="mt-4">
             <p className="text-sm font-medium text-slate-700">
               Max Annual Savings vs. Mailchimp Standard
             </p>
-            <p className="font-mono text-4xl font-extrabold tracking-tight tabular-nums text-[#047857]">
+            <p className="font-mono text-4xl font-extrabold tracking-tight tabular-nums text-[var(--color-savings)]">
               {formatUSD(result.annualSavingsVsMailchimp)}
               <span className="text-base font-normal text-slate-600">/yr</span>
             </p>
             <p className="mt-1 text-xs text-slate-600">
               At {projectedSubscribers.toLocaleString('en-US')} subscribers (Tier{' '}
               <span className="font-mono font-bold">{result.projectedTier}</span>):{' '}
-              <strong className="font-mono text-[#0F172A]">
+              <strong className="font-mono text-[var(--color-primary-navy)]">
                 {formatUSD(result.cheapestProjectedMonthly)}/mo
               </strong>{' '}
               vs. Mailchimp{' '}
-              <span className="font-mono line-through text-[#B91C1C]">
+              <span className="font-mono line-through text-[var(--color-bloat)]">
                 {formatUSD(result.mailchimpProjectedMonthly)}/mo
               </span>
             </p>
           </div>
 
-          <div className="mt-5 rounded-[8px] border border-emerald-200 bg-white/90 p-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+          <div className="mt-5 rounded-[8px] border border-[var(--color-accent-gold)] bg-white/90 p-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-primary-navy)]">
               Break-Even Insight
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
@@ -201,7 +201,7 @@ export default function EmailListCostTool() {
       <div className="overflow-x-auto rounded-[12px] border border-slate-200 bg-white shadow-sm">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-200 bg-[#F8FAFC] text-xs font-bold uppercase tracking-wider text-slate-600">
+            <tr className="border-b border-slate-200 bg-[var(--bg-canvas)] text-xs font-bold uppercase tracking-wider text-slate-600">
               <th className="px-5 py-3.5">Platform &amp; Plan (2026)</th>
               <th className="px-5 py-3.5">Automations</th>
               <th className="px-5 py-3.5 text-right">
@@ -223,17 +223,17 @@ export default function EmailListCostTool() {
                     !row.isEligible
                       ? 'bg-slate-50/70 opacity-60'
                       : isWinner
-                        ? 'bg-[#ECFDF5]/60'
+                        ? 'bg-[var(--bg-warm-ivory)]/60'
                         : 'bg-white'
                   }
                 >
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-[#0F172A]">
+                      <span className="font-bold text-[var(--color-primary-navy)]">
                         {row.name} ({row.planName})
                       </span>
                       {isWinner && (
-                        <span className="rounded bg-[#047857] px-2 py-0.5 text-[10px] font-bold uppercase text-white">
+                        <span className="rounded bg-[var(--color-savings)] px-2 py-0.5 text-[10px] font-bold uppercase text-white">
                           Lowest Cost
                         </span>
                       )}
@@ -248,13 +248,13 @@ export default function EmailListCostTool() {
                   <td className="px-5 py-4 text-xs font-medium text-slate-700">
                     {row.supportsAutomation ? 'Yes (Full)' : 'Broadcast Only'}
                   </td>
-                  <td className="px-5 py-4 text-right font-mono font-semibold tabular-nums text-[#0F172A]">
+                  <td className="px-5 py-4 text-right font-mono font-semibold tabular-nums text-[var(--color-primary-navy)]">
                     {formatUSD(row.currentMonthlyCost)}/mo
                   </td>
-                  <td className="px-5 py-4 text-right font-mono font-bold tabular-nums text-[#0F172A]">
+                  <td className="px-5 py-4 text-right font-mono font-bold tabular-nums text-[var(--color-primary-navy)]">
                     {formatUSD(row.projectedMonthlyCost)}/mo
                   </td>
-                  <td className="px-5 py-4 text-right font-mono font-bold tabular-nums text-[#047857]">
+                  <td className="px-5 py-4 text-right font-mono font-bold tabular-nums text-[var(--color-savings)]">
                     {formatUSD(row.projectedAnnualCost)}/yr
                   </td>
                 </tr>
