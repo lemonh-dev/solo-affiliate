@@ -56,7 +56,13 @@ export function parseCalculatorStateFromSearchParams(
     rawCustom.split(',').forEach((entry) => {
       const lastColonIdx = entry.lastIndexOf(':');
       if (lastColonIdx > 0) {
-        const name = decodeURIComponent(entry.slice(0, lastColonIdx)).trim().slice(0, 40);
+        let decodedName = '';
+        try {
+          decodedName = decodeURIComponent(entry.slice(0, lastColonIdx));
+        } catch {
+          return;
+        }
+        const name = decodedName.trim().slice(0, 40);
         const price = Number(entry.slice(lastColonIdx + 1));
         if (name && Number.isFinite(price) && price >= 0 && price <= 10000) {
           customTools.push({ name, monthlyPrice: price });

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SOLOPRENEUR_NICHES } from '@/data/niches';
+import { FREE_TOOLS_CATALOG } from '@/lib/tools/tool-catalog';
 
 export const dynamic = 'force-static';
 
@@ -45,17 +46,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const toolSlugs = [
-    'hourly-rate-roi-calculator',
-    'email-list-cost-calculator',
-    'salary-to-freelance-rate',
-    'creator-net-margin-calculator',
-    'mileage-home-office-calculator',
-    'quarterly-tax-calculator-2026',
-    'schedule-c-deduction-checklist',
-    'scorp-tax-savings-estimator',
-  ];
-
   const toolRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/tools/`,
@@ -63,8 +53,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.95,
     },
-    ...toolSlugs.map((slug) => ({
-      url: `${baseUrl}/tools/${slug}/`,
+    ...FREE_TOOLS_CATALOG.map((tool) => ({
+      url: `${baseUrl}/tools/${tool.slug}/`,
       lastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.9,
