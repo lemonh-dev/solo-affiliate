@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 text-[var(--color-primary-navy)]">
-      <Link href="/" className="text-xs font-semibold text-[var(--color-primary-navy)] hover:underline">â† Back to Calculator</Link>
+      <Link href="/" className="text-xs font-semibold text-[var(--color-primary-navy)] hover:underline">← Back to Calculator</Link>
       <h1 className="mt-4 text-3xl font-extrabold">Privacy Policy</h1>
       <p className="mt-2 text-xs text-slate-500">Last Updated: December 15, 2026</p>
 

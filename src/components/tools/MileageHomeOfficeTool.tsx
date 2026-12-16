@@ -29,8 +29,8 @@ export default function MileageHomeOfficeTool() {
             1. 2026 Business Mileage &amp; Home Office Inputs
           </h2>
           <p className="mt-1 text-sm text-slate-600">
-            IRS 2026 standard mileage uses split rates: <strong>$0.725/mi</strong> (Jan 1 â€“ Jun 30)
-            and <strong>$0.76/mi</strong> (Jul 1 â€“ Dec 31). Simplified Home Office is{' '}
+            IRS 2026 standard mileage uses split rates: <strong>$0.725/mi</strong> (Jan 1 – Jun 30)
+            and <strong>$0.76/mi</strong> (Jul 1 – Dec 31). Simplified Home Office is{' '}
             <strong>$5/sq ft</strong> up to 300 sq ft.
           </p>
         </div>
@@ -38,7 +38,7 @@ export default function MileageHomeOfficeTool() {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="miles-h1" className="block text-sm font-semibold text-[var(--color-primary-navy)]">
-              Business Miles (Jan 1 â€“ Jun 30, 2026)
+              Business Miles (Jan 1 – Jun 30, 2026)
             </label>
             <input
               id="miles-h1"
@@ -57,7 +57,7 @@ export default function MileageHomeOfficeTool() {
 
           <div>
             <label htmlFor="miles-h2" className="block text-sm font-semibold text-[var(--color-primary-navy)]">
-              Business Miles (Jul 1 â€“ Dec 31, 2026)
+              Business Miles (Jul 1 – Dec 31, 2026)
             </label>
             <input
               id="miles-h2"
@@ -144,13 +144,13 @@ export default function MileageHomeOfficeTool() {
 
           <div className="mt-5 space-y-2.5 rounded-[8px] border border-[var(--color-accent-gold)] bg-white/90 p-4 text-xs">
             <div className="flex justify-between">
-              <span className="text-slate-600">H1 Mileage ({milesH1.toLocaleString()} mi Ã— $0.725)</span>
+              <span className="text-slate-600">H1 Mileage ({milesH1.toLocaleString()} mi × $0.725)</span>
               <span className="font-mono font-semibold tabular-nums">
                 {formatUSD(result.mileageDeductionH1, 2)}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-600">H2 Mileage ({milesH2.toLocaleString()} mi Ã— $0.76)</span>
+              <span className="text-slate-600">H2 Mileage ({milesH2.toLocaleString()} mi × $0.76)</span>
               <span className="font-mono font-semibold tabular-nums">
                 {formatUSD(result.mileageDeductionH2, 2)}
               </span>
@@ -162,7 +162,7 @@ export default function MileageHomeOfficeTool() {
               </span>
             </div>
             <div className="flex justify-between font-semibold text-[var(--color-primary-navy)]">
-              <span>Schedule C Line 30 ({result.cappedHomeOfficeSqFt} sq ft Ã— $5)</span>
+              <span>Schedule C Line 30 ({result.cappedHomeOfficeSqFt} sq ft × $5)</span>
               <span className="font-mono tabular-nums">
                 {formatUSD(result.homeOfficeDeductionLine30, 2)}
               </span>

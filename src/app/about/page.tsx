@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 text-[var(--color-primary-navy)]">
-      <Link href="/" className="text-xs font-semibold text-[var(--color-primary-navy)] hover:underline">â† Back to Calculator</Link>
+      <Link href="/" className="text-xs font-semibold text-[var(--color-primary-navy)] hover:underline">← Back to Calculator</Link>
       <h1 className="mt-4 text-3xl font-extrabold">About SoloStackLM</h1>
       <div className="mt-6 space-y-4 text-sm leading-relaxed text-slate-700">
         <p>
@@ -32,7 +32,7 @@ export default function AboutPage() {
         <p>
           Our calculator is 100% free to use with no paywalls. When our audit identifies an opportunity
           to consolidate your stack, we may include affiliate links to recommended platforms. These
-          partnerships never alter our pricing mathâ€”if your current stack is already cost-optimal,
+          partnerships never alter our pricing math—if your current stack is already cost-optimal,
           our tool tells you directly.
         </p>
       </div>

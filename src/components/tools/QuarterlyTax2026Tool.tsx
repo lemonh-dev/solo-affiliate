@@ -142,7 +142,7 @@ export default function QuarterlyTax2026Tool() {
               </p>
               <p className="mt-1 text-xs text-slate-600">
                 {result.isQuarterlyPaymentRequired
-                  ? `Required (annual tax exceeds $1,000 threshold) â€¢ Effective rate: ${result.effectiveCombinedTaxRatePercent}%`
+                  ? `Required (annual tax exceeds $1,000 threshold) • Effective rate: ${result.effectiveCombinedTaxRatePercent}%`
                   : 'Below $1,000 IRS quarterly payment threshold'}
               </p>
             </div>

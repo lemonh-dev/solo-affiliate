@@ -49,7 +49,7 @@ export default function ToolsHubPage() {
       <header className="border-b border-slate-200 bg-white py-12">
         <div className="mx-auto max-w-6xl px-4 text-center">
           <span className="inline-block rounded-full border border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--color-savings)]">
-            100% Free â€¢ No Signup Required â€¢ 2026 IRS &amp; SaaS Benchmarks
+            100% Free • No Signup Required • 2026 IRS &amp; SaaS Benchmarks
           </span>
           <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-[var(--color-primary-navy)] sm:text-5xl">
             Free Solopreneur Calculators &amp; Tax Tools
@@ -85,7 +85,7 @@ export default function ToolsHubPage() {
                     </div>
                     <p className="mt-2 text-sm text-slate-600">{tool.description}</p>
                   </div>
-                  <p className="mt-4 text-xs font-bold text-[var(--color-primary-navy)]">Open Calculator â†’</p>
+                  <p className="mt-4 text-xs font-bold text-[var(--color-primary-navy)]">Open Calculator →</p>
                 </Link>
               ))}
             </div>
@@ -106,7 +106,7 @@ export default function ToolsHubPage() {
             href="/"
             className="shrink-0 rounded-[8px] bg-[var(--color-savings)] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
           >
-            Open Stack Calculator â†’
+            Open Stack Calculator →
           </Link>
         </div>
       </section>

@@ -157,7 +157,7 @@ export default function CreatorNetMarginTool() {
           <div className="mt-5 space-y-2.5 rounded-[8px] border border-[var(--color-accent-gold)] bg-white/90 p-4 text-xs">
             <div className="flex justify-between">
               <span className="text-slate-600">
-                Payment Fees (Schedule C Line 10 â€¢ {result.feeDragPercent}%)
+                Payment Fees (Schedule C Line 10 • {result.feeDragPercent}%)
               </span>
               <span className="font-mono font-bold tabular-nums text-[var(--color-bloat)]">
                 -{formatUSD(result.monthlyPaymentFeesLine10, 2)}/mo
@@ -165,7 +165,7 @@ export default function CreatorNetMarginTool() {
             </div>
             <div className="flex justify-between">
               <span className="text-slate-600">
-                SaaS Stack (Schedule C Line 27b â€¢ {result.saasDragPercent}%)
+                SaaS Stack (Schedule C Line 27b • {result.saasDragPercent}%)
               </span>
               <span className="font-mono font-bold tabular-nums text-[var(--color-bloat)]">
                 -{formatUSD(result.monthlySoftwareSpendLine27b, 2)}/mo

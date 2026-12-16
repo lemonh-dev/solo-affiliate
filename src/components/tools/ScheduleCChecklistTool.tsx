@@ -200,7 +200,7 @@ export default function ScheduleCChecklistTool() {
                   />
                   <div>
                     <p className="text-sm font-bold text-[var(--color-primary-navy)]">
-                      <span className="font-mono text-[var(--color-primary-navy)]">{def.lineNumber}</span> â€”{' '}
+                      <span className="font-mono text-[var(--color-primary-navy)]">{def.lineNumber}</span> —{' '}
                       {def.label}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-600">{def.description}</p>
@@ -239,7 +239,7 @@ export default function ScheduleCChecklistTool() {
               {formatUSD(result.totalDeductibleAmount, 2)}
             </p>
             <p className="mt-1 text-xs text-slate-600">
-              {result.enabledLineCount} Schedule C lines active â€¢ Gross spend:{' '}
+              {result.enabledLineCount} Schedule C lines active • Gross spend:{' '}
               <span className="font-mono">{formatUSD(result.totalGrossSpend)}</span>
             </p>
           </div>
@@ -322,7 +322,7 @@ export default function ScheduleCChecklistTool() {
                 type="submit"
                 className="w-full rounded-[8px] bg-[var(--color-savings)] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-800"
               >
-                Generate &amp; Download PDF â†’
+                Generate &amp; Download PDF →
               </button>
             </form>
           </div>

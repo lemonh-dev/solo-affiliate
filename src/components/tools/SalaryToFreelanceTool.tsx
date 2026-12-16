@@ -156,7 +156,7 @@ export default function SalaryToFreelanceTool() {
             className="mt-2 w-full accent-[var(--color-savings)]"
           />
           <p className="mt-1 text-xs text-slate-500">
-            Most solo consultants bill 25â€“32 hours per 40-hour week after client acquisition and
+            Most solo consultants bill 25–32 hours per 40-hour week after client acquisition and
             admin work.
           </p>
         </div>
@@ -187,8 +187,8 @@ export default function SalaryToFreelanceTool() {
 
           <p className="mt-2 text-xs text-slate-600">
             W-2 equivalent: <span className="font-mono">{formatUSD(result.equivalentW2Hourly, 2)}/hr</span>{' '}
-            â†’ 1099 multiplier:{' '}
-            <strong className="font-mono text-[var(--color-primary-navy)]">{result.freelanceMultiplier}Ã—</strong>
+            → 1099 multiplier:{' '}
+            <strong className="font-mono text-[var(--color-primary-navy)]">{result.freelanceMultiplier}×</strong>
           </p>
 
           <div className="mt-5 space-y-2 rounded-[8px] border border-[var(--color-accent-gold)] bg-white/90 p-4 text-xs">
@@ -229,7 +229,7 @@ export default function SalaryToFreelanceTool() {
               href={mainCalcUrl}
               className="inline-flex w-full items-center justify-center rounded-[8px] bg-[var(--color-savings)] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
             >
-              Cut Your Software Overhead in Main Calculator â†’
+              Cut Your Software Overhead in Main Calculator →
             </Link>
           </div>
         </div>

@@ -174,7 +174,7 @@ export default function HourlyRateRoiTool() {
             className="mt-2 w-full accent-[var(--color-savings)]"
           />
           <p className="mt-1 text-xs text-slate-500">
-            Formula: Hours Saved/Week Ã— 52 weeks Ã— Hourly Rate (defaults to $75/hr if target income
+            Formula: Hours Saved/Week × 52 weeks × Hourly Rate (defaults to $75/hr if target income
             is $0).
           </p>
         </div>
@@ -224,7 +224,7 @@ export default function HourlyRateRoiTool() {
               href={mainCalcUrl}
               className="inline-flex w-full items-center justify-center rounded-[8px] bg-[var(--color-savings)] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
             >
-              Load {formatUSD(result.effectiveHourlyRateForRoi)}/hr into Main Stack Calculator â†’
+              Load {formatUSD(result.effectiveHourlyRateForRoi)}/hr into Main Stack Calculator →
             </Link>
           </div>
         </div>
