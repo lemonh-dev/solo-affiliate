@@ -22,8 +22,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!niche) return {};
 
   return {
-    title: `Best Lean Tech Stack for ${niche.roleLabel} (2026 Cost Audit) | SoloStack.io`,
+    title: `Best Lean Tech Stack for ${niche.roleLabel} (2026 Cost Audit) | SoloStackLM`,
     description: `${niche.summary} Compare real monthly SaaS pricing and calculate your annual savings.`,
+    alternates: {
+      canonical: `/stack/${niche.slug}/`,
+    },
   };
 }
 
@@ -38,12 +41,15 @@ export default async function NicheStackPage({ params }: PageProps) {
 
   const contextualTools = getContextualToolsForNiche(niche.group, niche.slug);
 
+  const canonicalUrl = `https://solostacklm.com/stack/${niche.slug}/`;
+
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'SoftwareApplication',
         name: `Solopreneur Stack Calculator for ${niche.roleLabel}`,
+        url: canonicalUrl,
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
         offers: {
@@ -55,6 +61,7 @@ export default async function NicheStackPage({ params }: PageProps) {
       },
       {
         '@type': 'FAQPage',
+        url: canonicalUrl,
         mainEntity: [
           {
             '@type': 'Question',

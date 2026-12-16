@@ -13,7 +13,7 @@ export default function SiteHeader({ active = 'home' }: SiteHeaderProps) {
           href="/"
           className="flex items-center gap-2 text-sm font-extrabold tracking-tight text-[var(--color-primary-navy)] hover:text-[var(--color-primary-navy-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
         >
-          <span>SoloStack.io</span>
+          <span>SoloStackLM</span>
           <span className="hidden rounded border border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--color-primary-navy)] sm:inline-block">
             2026
           </span>

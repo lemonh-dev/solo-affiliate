@@ -2,18 +2,21 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'About SoloStack.io | Independent SaaS Benchmarking for Solopreneurs',
-  description: 'Learn how SoloStack.io calculates SaaS consolidation savings, time ROI, and software benchmarks for one-person businesses.',
+  title: 'About SoloStackLM | Independent SaaS Benchmarking for Solopreneurs',
+  description: 'Learn how SoloStackLM calculates SaaS consolidation savings, time ROI, and software benchmarks for one-person businesses.',
+  alternates: {
+    canonical: '/about/',
+  },
 };
 
 export default function AboutPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 text-[var(--color-primary-navy)]">
       <Link href="/" className="text-xs font-semibold text-[var(--color-primary-navy)] hover:underline">â† Back to Calculator</Link>
-      <h1 className="mt-4 text-3xl font-extrabold">About SoloStack.io</h1>
+      <h1 className="mt-4 text-3xl font-extrabold">About SoloStackLM</h1>
       <div className="mt-6 space-y-4 text-sm leading-relaxed text-slate-700">
         <p>
-          <strong>SoloStack.io</strong> was built to solve a specific problem facing modern one-person
+          <strong>SoloStackLM</strong> was built to solve a specific problem facing modern one-person
           businesses in the United States: <em>Subscription Fatigue</em>. Most independent consultants,
           freelancers, and creators spend $120 to $250 per month on disconnected single-purpose apps
           designed for larger teams.

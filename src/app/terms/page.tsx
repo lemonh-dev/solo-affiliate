@@ -2,8 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service & FTC Affiliate Disclosure | SoloStack.io',
-  description: 'Terms of use, financial/tax estimate disclaimers, and FTC affiliate disclosure for SoloStack.io.',
+  title: 'Terms of Service & FTC Affiliate Disclosure | SoloStackLM',
+  description: 'Terms of use, financial/tax estimate disclaimers, and FTC affiliate disclosure for SoloStackLM.',
+  alternates: {
+    canonical: '/terms/',
+  },
 };
 
 export default function TermsPage() {
@@ -19,8 +22,8 @@ export default function TermsPage() {
           <p className="mt-1">
             In compliance with the Federal Trade Commission (FTC) guidelines (16 CFR Part 255),
             please assume that outbound links to software providers (including Bonsai, Kit,
-            Systeme.io, Make.com, and Keeper Tax) on SoloStack.io are affiliate links. If you click
-            through and purchase a paid subscription, SoloStack.io may receive a recurring referral
+            Systeme.io, Make.com, and Keeper Tax) on SoloStackLM are affiliate links. If you click
+            through and purchase a paid subscription, SoloStackLM may receive a recurring referral
             commission at no additional cost to you.
           </p>
         </div>
@@ -28,7 +31,7 @@ export default function TermsPage() {
         <h2 className="text-lg font-bold text-[var(--color-primary-navy)]">No Financial, Legal, or Tax Advice</h2>
         <p>
           The cost savings, hourly rate ROI, and Schedule C tax write-off calculations provided by
-          SoloStack.io are estimates for educational and informational purposes only. They do not
+          SoloStackLM are estimates for educational and informational purposes only. They do not
           constitute certified public accounting (CPA), tax, or legal advice. Always consult a
           qualified US tax professional regarding your specific business deductions.
         </p>

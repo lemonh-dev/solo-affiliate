@@ -3,9 +3,12 @@ import ToolPageShell from '@/components/ToolPageShell';
 import MileageHomeOfficeTool from '@/components/tools/MileageHomeOfficeTool';
 
 export const metadata: Metadata = {
-  title: '2026 Mileage & Home Office Write-Off Estimator | SoloStack.io',
+  title: '2026 Mileage & Home Office Write-Off Estimator | SoloStackLM',
   description:
     'Estimate your 2026 IRS Schedule C Line 9 mileage deduction ($0.725 H1 / $0.76 H2) and Line 30 simplified home office write-off ($5/sq ft up to 300 sq ft).',
+  alternates: {
+    canonical: '/tools/mileage-home-office-calculator/',
+  },
 };
 
 export default function MileageHomeOfficeCalculatorPage() {

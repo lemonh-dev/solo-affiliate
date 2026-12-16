@@ -56,7 +56,7 @@ export default function EmailGateModal({
   const getShareUrl = () =>
     typeof window !== 'undefined'
       ? serializeCalculatorStateToUrl(window.location.href, input)
-      : 'https://solostack.io';
+      : 'https://solostacklm.com';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

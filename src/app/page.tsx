@@ -5,9 +5,12 @@ import SiteHeader from '@/components/SiteHeader';
 import { SOLOPRENEUR_NICHES } from '@/data/niches';
 
 export const metadata: Metadata = {
-  title: 'Solopreneur Stack & Subscription Bloat Calculator (2026) | SoloStack.io',
+  title: 'Solopreneur Stack & Subscription Bloat Calculator (2026) | SoloStackLM',
   description:
     'Audit overlapping SaaS subscriptions, calculate your Hourly Rate ROI, and estimate US Schedule C software tax write-offs in under 30 seconds.',
+  alternates: {
+    canonical: '/',
+  },
 };
 
 export default function HomePage() {
@@ -15,6 +18,7 @@ export default function HomePage() {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'Solopreneur Subscription Bloat Calculator',
+    url: 'https://solostacklm.com/',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
     offers: {
@@ -155,7 +159,7 @@ export default function HomePage() {
 
       <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-card)] py-10 text-xs text-slate-500">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row">
-          <p>© 2026 SoloStack.io. Independent software benchmarking for US solopreneurs.</p>
+          <p>© 2026 SoloStackLM. Independent software benchmarking for US solopreneurs.</p>
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-5 font-medium text-slate-600">
             <Link href="/about" className="hover:text-[var(--color-primary-navy)]">About</Link>
             <Link href="/contact" className="hover:text-[var(--color-primary-navy)]">Contact</Link>

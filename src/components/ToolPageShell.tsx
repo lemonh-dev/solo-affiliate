@@ -40,7 +40,7 @@ export default function ToolPageShell({
     name: jsonLdName,
     applicationCategory: jsonLdCategory,
     operatingSystem: 'Web',
-    url: `https://solostack.io/tools/${toolSlug}/`,
+    url: `https://solostacklm.com/tools/${toolSlug}/`,
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -130,7 +130,7 @@ export default function ToolPageShell({
           <div className="border-t border-[var(--border-subtle)] pt-6">
             <p className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-warm-ivory)] px-3 py-2 text-xs leading-snug text-slate-700">
               <strong>FTC Disclosure:</strong> Some links below are affiliate links via our
-              tracking domain (go.solostack.io). If you sign up or upgrade through them, SoloStack.io
+              tracking domain (go.solostacklm.com). If you sign up or upgrade through them, SoloStackLM
               may earn a commission at zero extra cost to you.
             </p>
 
@@ -187,7 +187,7 @@ export default function ToolPageShell({
 
       <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-card)] py-10 text-xs text-slate-500">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row">
-          <p>© 2026 SoloStack.io. Independent software benchmarking for US solopreneurs.</p>
+          <p>© 2026 SoloStackLM. Independent software benchmarking for US solopreneurs.</p>
           <nav
             aria-label="Footer navigation"
             className="flex flex-wrap gap-5 font-medium text-slate-600"

@@ -3,9 +3,12 @@ import ToolPageShell from '@/components/ToolPageShell';
 import ScheduleCChecklistTool from '@/components/tools/ScheduleCChecklistTool';
 
 export const metadata: Metadata = {
-  title: 'Profession-Specific Schedule C Deduction Checklist (2026) | SoloStack.io',
+  title: 'Profession-Specific Schedule C Deduction Checklist (2026) | SoloStackLM',
   description:
     'Interactive 2026 IRS Schedule C tax deduction checklist tailored to 40 US solopreneur professions (Line 8, 9, 10, 15, 17, 24b 50% meals, 25, 27b, 30).',
+  alternates: {
+    canonical: '/tools/schedule-c-deduction-checklist/',
+  },
 };
 
 export default function ScheduleCDeductionChecklistPage() {

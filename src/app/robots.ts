@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next';
 export const dynamic = 'force-static';
 
 const getBaseUrl = (): string => {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL || 'https://solostack.io';
+  const raw = process.env.NEXT_PUBLIC_SITE_URL || 'https://solostacklm.com';
   return raw.replace(/\/+$/, '');
 };
 

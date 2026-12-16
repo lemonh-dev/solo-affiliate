@@ -41,7 +41,7 @@ export async function generateAuditPdfReport(
     month: 'short',
     day: 'numeric',
   });
-  doc.text(`${preparedFor}Generated: ${dateStr} | SoloStack.io`, margin, 24);
+  doc.text(`${preparedFor}Generated: ${dateStr} | SoloStackLM`, margin, 24);
 
   y = 44;
 

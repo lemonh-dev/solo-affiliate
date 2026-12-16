@@ -3,9 +3,12 @@ import ToolPageShell from '@/components/ToolPageShell';
 import EmailListCostTool from '@/components/tools/EmailListCostTool';
 
 export const metadata: Metadata = {
-  title: 'Email List Cost & Tier Break-Even Calculator (2026) | SoloStack.io',
+  title: 'Email List Cost & Tier Break-Even Calculator (2026) | SoloStackLM',
   description:
     'Compare 2026 email marketing costs across Kit, Beehiiv, MailerLite, and Mailchimp from 1,000 to 25,000+ subscribers and find your tier break-even point.',
+  alternates: {
+    canonical: '/tools/email-list-cost-calculator/',
+  },
 };
 
 export default function EmailListCostCalculatorPage() {

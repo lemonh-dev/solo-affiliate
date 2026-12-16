@@ -3,9 +3,12 @@ import ToolPageShell from '@/components/ToolPageShell';
 import CreatorNetMarginTool from '@/components/tools/CreatorNetMarginTool';
 
 export const metadata: Metadata = {
-  title: 'Creator Net Margin & Platform Fee Calculator (2026) | SoloStack.io',
+  title: 'Creator Net Margin & Platform Fee Calculator (2026) | SoloStackLM',
   description:
     'Separate payment processing fees (Schedule C Line 10) from SaaS bloat (Line 27b) to calculate your true creator net margin and savings with Systeme.io or Kit.',
+  alternates: {
+    canonical: '/tools/creator-net-margin-calculator/',
+  },
 };
 
 export default function CreatorNetMarginCalculatorPage() {

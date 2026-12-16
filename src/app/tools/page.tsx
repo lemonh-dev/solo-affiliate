@@ -4,9 +4,12 @@ import SiteHeader from '@/components/SiteHeader';
 import { FREE_TOOLS_CATALOG, ToolCategory } from '@/lib/tools/tool-catalog';
 
 export const metadata: Metadata = {
-  title: 'Free 2026 Solopreneur Financial & Tax Calculators (8 Tools) | SoloStack.io',
+  title: 'Free 2026 Solopreneur Financial & Tax Calculators (8 Tools) | SoloStackLM',
   description:
     'Free instant calculators for US freelancers, consultants, and creators: hourly rate ROI, email list cost break-even, 2026 quarterly taxes, mileage, and S-Corp savings.',
+  alternates: {
+    canonical: '/tools/',
+  },
 };
 
 const CATEGORIES: ToolCategory[] = [
@@ -20,7 +23,7 @@ export default function ToolsHubPage() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Free 2026 Solopreneur Financial & Tax Calculators',
-    url: 'https://solostack.io/tools/',
+    url: 'https://solostacklm.com/tools/',
     description:
       'Suite of 8 free client-side calculators for US solopreneurs, freelancers, and digital creators.',
     mainEntity: {
@@ -29,7 +32,7 @@ export default function ToolsHubPage() {
         '@type': 'ListItem',
         position: idx + 1,
         name: tool.title,
-        url: `https://solostack.io${tool.href}/`,
+        url: `https://solostacklm.com${tool.href}/`,
       })),
     },
   };
@@ -110,7 +113,7 @@ export default function ToolsHubPage() {
 
       <footer className="border-t border-slate-200 bg-white py-10 text-xs text-slate-500">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row">
-          <p>Â© 2026 SoloStack.io. Independent software benchmarking for US solopreneurs.</p>
+          <p>© 2026 SoloStackLM. Independent software benchmarking for US solopreneurs.</p>
           <nav
             aria-label="Footer navigation"
             className="flex flex-wrap gap-5 font-medium text-slate-600"

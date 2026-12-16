@@ -6,7 +6,7 @@ import {
 
 describe('url-state', () => {
   it('round-trips valid calculator state through URL search params', () => {
-    const url = serializeCalculatorStateToUrl('https://solostack.io/tools/', {
+    const url = serializeCalculatorStateToUrl('https://solostacklm.com/tools/', {
       selectedToolIds: ['calendly', 'loom'],
       customTools: [{ name: 'Notion Plus', monthlyPrice: 12 }],
       hourlyRate: 120,

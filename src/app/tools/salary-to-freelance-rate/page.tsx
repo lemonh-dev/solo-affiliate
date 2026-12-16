@@ -3,9 +3,12 @@ import ToolPageShell from '@/components/ToolPageShell';
 import SalaryToFreelanceTool from '@/components/tools/SalaryToFreelanceTool';
 
 export const metadata: Metadata = {
-  title: 'Full-Time Salary to Freelance Rate Converter (2026) | SoloStack.io',
+  title: 'Full-Time Salary to Freelance Rate Converter (2026) | SoloStackLM',
   description:
     'Convert your W-2 salary into an accurate 1099 freelance hourly and day rate after accounting for 2026 self-employment tax, health insurance, PTO, and software.',
+  alternates: {
+    canonical: '/tools/salary-to-freelance-rate/',
+  },
 };
 
 export default function SalaryToFreelanceRatePage() {
