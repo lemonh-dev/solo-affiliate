@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
+import TrackedAffiliateLink from '@/components/TrackedAffiliateLink';
 import { AffiliateCtaItem, buildAffiliateUrl } from '@/lib/tools-shared';
 
 interface ToolPageShellProps {
@@ -152,14 +153,14 @@ export default function ToolPageShell({
                     <p className="mt-1.5 text-sm text-slate-600">{cta.description}</p>
                   </div>
                   <div className="mt-4">
-                    <a
+                    <TrackedAffiliateLink
                       href={buildAffiliateUrl(cta.slug, toolSlug)}
-                      target="_blank"
-                      rel="nofollow sponsored noopener"
+                      slug={cta.slug}
+                      placementSubId={toolSlug}
                       className="inline-flex w-full items-center justify-center rounded-[8px] bg-[var(--color-primary-navy)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-primary-navy-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
                     >
                       {cta.ctaLabel}
-                    </a>
+                    </TrackedAffiliateLink>
                   </div>
                 </div>
               ))}

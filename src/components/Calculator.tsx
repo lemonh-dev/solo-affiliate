@@ -2,6 +2,11 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  trackAffiliateClick,
+  trackSavingsCalculated,
+  trackToolSelected,
+} from '@/lib/analytics';
+import {
   CalculationResult,
   calculateSolopreneurStack,
   PRICING_DATA,
@@ -48,6 +53,8 @@ export default function Calculator({
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const hasHydratedRef = useRef(false);
   const hadInitialSearchRef = useRef(false);
+  const hasUserInteractedRef = useRef(false);
+  const lastTrackedSavingsKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (typeof window === 'undefined' || hasHydratedRef.current) return;
@@ -125,10 +132,39 @@ export default function Calculator({
     initialTaxBracketPercent,
   ]);
 
+  useEffect(() => {
+    if (!hasUserInteractedRef.current || result.activeTools.length === 0) return;
+    const trackingKey = `${result.annualSoftwareSavings}|${result.totalFirstYearImpact}|${result.activeTools.length}|${placementSubId}`;
+    if (lastTrackedSavingsKeyRef.current === trackingKey) return;
+
+    const timer = window.setTimeout(() => {
+      lastTrackedSavingsKeyRef.current = trackingKey;
+      trackSavingsCalculated({
+        annualSoftwareSavings: result.annualSoftwareSavings,
+        totalFirstYearImpact: result.totalFirstYearImpact,
+        selectedToolCount: result.activeTools.length,
+        placementSubId,
+      });
+    }, 1200);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    result.annualSoftwareSavings,
+    result.totalFirstYearImpact,
+    result.activeTools.length,
+    placementSubId,
+  ]);
+
   const toggleTool = (toolId: string) => {
-    setSelectedToolIds((prev) =>
-      prev.includes(toolId) ? prev.filter((id) => id !== toolId) : [...prev, toolId]
-    );
+    hasUserInteractedRef.current = true;
+    const isCurrentlySelected = selectedToolIds.includes(toolId);
+    const nextToolIds = isCurrentlySelected
+      ? selectedToolIds.filter((id) => id !== toolId)
+      : [...selectedToolIds, toolId];
+    setSelectedToolIds(nextToolIds);
+    if (!isCurrentlySelected) {
+      trackToolSelected(toolId, nextToolIds.length + customTools.length, placementSubId, false);
+    }
   };
 
   const handleAddCustomTool = (e: React.FormEvent) => {
@@ -145,13 +181,22 @@ export default function Calculator({
       return;
     }
 
-    setCustomTools((prev) => [...prev, { name: trimmedName, monthlyPrice: parsedPrice }]);
+    hasUserInteractedRef.current = true;
+    const nextCustomTools = [...customTools, { name: trimmedName, monthlyPrice: parsedPrice }];
+    setCustomTools(nextCustomTools);
+    trackToolSelected(
+      trimmedName.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+      selectedToolIds.length + nextCustomTools.length,
+      placementSubId,
+      true
+    );
     setCustomName('');
     setCustomPrice('');
     setCustomError(null);
   };
 
   const handleRemoveCustomTool = (index: number) => {
+    hasUserInteractedRef.current = true;
     setCustomTools((prev) => prev.filter((_, idx) => idx !== index));
   };
 
@@ -303,7 +348,10 @@ export default function Calculator({
                 max={300}
                 step={5}
                 value={hourlyRate}
-                onChange={(e) => setHourlyRate(Number(e.target.value))}
+                onChange={(e) => {
+                  hasUserInteractedRef.current = true;
+                  setHourlyRate(Number(e.target.value));
+                }}
                 className="mt-2 w-full accent-[var(--color-primary-navy)]"
               />
               <p className="mt-1 text-xs text-slate-500">
@@ -324,7 +372,10 @@ export default function Calculator({
                     key={bracket}
                     type="button"
                     aria-pressed={taxBracketPercent === bracket}
-                    onClick={() => setTaxBracketPercent(bracket)}
+                    onClick={() => {
+                      hasUserInteractedRef.current = true;
+                      setTaxBracketPercent(bracket);
+                    }}
                     className={`rounded-[8px] border py-1.5 font-mono text-sm font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)] ${
                       taxBracketPercent === bracket
                         ? 'border-[var(--color-primary-navy)] bg-[var(--color-primary-navy)] text-white'
@@ -460,6 +511,7 @@ export default function Calculator({
                         href={rec.affiliateUrl}
                         target="_blank"
                         rel="nofollow sponsored noopener"
+                        onClick={() => trackAffiliateClick(rec.affiliateSlug, placementSubId)}
                         className="inline-flex items-center rounded-[8px] bg-[var(--color-primary-navy)] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-primary-navy-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
                       >
                         {rec.monthlyNetSavings > 0
