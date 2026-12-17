@@ -47,11 +47,13 @@ export default function Calculator({
   const [taxBracketPercent, setTaxBracketPercent] = useState<22 | 24 | 32>(initialTaxBracketPercent);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const hasHydratedRef = useRef(false);
+  const hadInitialSearchRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === 'undefined' || hasHydratedRef.current) return;
     hasHydratedRef.current = true;
     if (window.location.search) {
+      hadInitialSearchRef.current = true;
       const hydrated = parseCalculatorStateFromSearchParams(
         window.location.search,
         initialToolIds,
@@ -92,9 +94,36 @@ export default function Calculator({
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    const isDefaultTools =
+      selectedToolIds.length === initialToolIds.length &&
+      selectedToolIds.every((id, index) => id === initialToolIds[index]);
+    const isAtInitialDefault =
+      isDefaultTools &&
+      customTools.length === 0 &&
+      hourlyRate === initialHourlyRate &&
+      manualHoursSavedOverride === null &&
+      taxBracketPercent === initialTaxBracketPercent;
+
+    if (isAtInitialDefault && !hadInitialSearchRef.current) {
+      if (window.location.search) {
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+      return;
+    }
+
     const nextUrl = serializeCalculatorStateToUrl(window.location.href, currentInput);
     window.history.replaceState(null, '', nextUrl);
-  }, [currentInput]);
+  }, [
+    currentInput,
+    selectedToolIds,
+    customTools.length,
+    hourlyRate,
+    manualHoursSavedOverride,
+    taxBracketPercent,
+    initialToolIds,
+    initialHourlyRate,
+    initialTaxBracketPercent,
+  ]);
 
   const toggleTool = (toolId: string) => {
     setSelectedToolIds((prev) =>
