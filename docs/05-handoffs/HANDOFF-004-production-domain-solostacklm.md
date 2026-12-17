@@ -59,6 +59,6 @@ Chuyển đổi toàn bộ tham chiếu tên miền, subdomain affiliate, email 
 ## 4. Bước Tiếp theo (Pre-Launch & Deploy)
 Thực hiện tiếp các bước hạ tầng trong `docs/04-qa-ops/LAUNCH_CHECKLIST.md`:
 1. Cấu hình Cloudflare Pages environment variable: `NEXT_PUBLIC_SITE_URL=https://solostacklm.com` (và `NEXT_PUBLIC_KIT_FORM_ID` nếu đã sẵn sàng).
-2. Cấu hình DNS trên Cloudflare: root domain `solostacklm.com` -> Cloudflare Pages; subdomain `go.solostacklm.com` (`CNAME` -> `cname.dub.co`, **DNS-only / grey cloud**).
-3. Thiết lập 5 fallback slugs trên Dub.co (`bonsai`, `kit`, `systeme`, `make`, `keeper`) với **Passthrough Query Params** bật sẵn.
+2. Cấu hình DNS trên Cloudflare: root domain `solostacklm.com` -> Cloudflare Pages; subdomain `go.solostacklm.com` (`CNAME` -> `*.pages.dev`, **Proxied / orange cloud ON** để Cloudflare Edge Redirect Rules hoạt động).
+3. Thiết lập 5 **Cloudflare Redirect Rules** (`302 Temporary Redirect`) cho 5 slugs (`bonsai`, `kit`, `systeme`, `make`, `keeper`) giữ truyền `?subid=` — chi tiết cập nhật link affiliate thực tế xem tại `docs/05-handoffs/HANDOFF-005-affiliate-redirect-rules.md`.
 4. Deploy và chạy smoke test các endpoint `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/`, `/stack/*`, `/tools/*`, PDF export, và redirect `go.solostacklm.com/<slug>`.

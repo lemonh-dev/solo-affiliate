@@ -4,7 +4,7 @@
 Prepare **solo-stack-us-001** (`SoloStack.io` — Solopreneur Stack & Subscription Bloat Calculator) for production launch on Cloudflare Pages (`$0` static export). The codebase already builds 59 static pages cleanly and passes TypeScript, ESLint, and all 39 Vitest unit tests, so launch preparation focuses on:
 1. Replacing placeholder domain/brand/email references (`solostack.io`, `go.solostack.io`) if a different production domain is used, or confirming `solostack.io` as live.
 2. Adding production SEO essentials (`metadataBase`, OpenGraph defaults in `src/app/layout.tsx`, and verifying `sitemap.xml`, `robots.txt`, `llms.txt`).
-3. Wiring live external integrations (Kit form ID `NEXT_PUBLIC_KIT_FORM_ID` + custom fields, Dub.co `go.[domain]` affiliate redirects).
+3. Wiring live external integrations (Kit form ID `NEXT_PUBLIC_KIT_FORM_ID` + custom fields, Cloudflare Redirect Rules for `go.[domain]` affiliate redirects).
 4. Deploying `out/` to Cloudflare Pages and executing a post-deploy smoke test before affiliate program applications (PartnerStack / Impact).
 
 ---
@@ -14,7 +14,7 @@ Prepare **solo-stack-us-001** (`SoloStack.io` — Solopreneur Stack & Subscripti
 > **Strict Architecture Boundary (`GEMINI.md`)**: All changes must preserve `output: 'export'`, `trailingSlash: true`, and `images: { unoptimized: true }` in `next.config.ts`. No backend API routes, auth, or database may be introduced.
 
 > [!WARNING]
-> **External Infrastructure Steps Required**: Kit form creation, Dub.co DNS (`CNAME` `go.[domain]` -> `cname.dub.co`, DNS-only grey cloud in Cloudflare), and Cloudflare Pages project environment variables cannot be completed purely in code and require your dashboard configuration.
+> **External Infrastructure Steps Required**: Kit form creation, Cloudflare DNS (`CNAME` `go.[domain]` -> `*.pages.dev`, **Proxied / orange cloud ON**) + **Cloudflare Redirect Rules**, and Cloudflare Pages project environment variables cannot be completed purely in code and require your dashboard configuration.
 
 ---
 
@@ -66,8 +66,8 @@ export const metadata: Metadata = {
 flowchart LR
   User["Visitor"] --> CF["Cloudflare Pages (out/)"]
   User -->|"Unlock PDF"| Kit["Kit Form (NEXT_PUBLIC_KIT_FORM_ID)"]
-  User -->|"Affiliate CTA"| Dub["Dub.co (go.domain -> cname.dub.co)"]
-  Dub -->|"Passthrough ?subId="| Offers["PartnerStack / Impact Offers"]
+  User -->|"Affiliate CTA"| CFRedirect["Cloudflare Redirect Rules (go.domain -> *.pages.dev, Proxied)"]
+  CFRedirect -->|"302 + ?subid="| Offers["PartnerStack / Impact / Direct Offers"]
 ```
 - **Cloudflare Pages**:
   - Build command: `npm run build`
@@ -77,9 +77,9 @@ flowchart LR
     - `NEXT_PUBLIC_KIT_FORM_ID=<your-kit-form-id>`
 - **Kit (ConvertKit)**:
   - Create custom fields: `stack_annual_savings`, `recommended_tools`, `share_stack_url`.
-- **Dub.co**:
-  - Add `CNAME` record `go` -> `cname.dub.co` (Cloudflare DNS-only / grey cloud).
-  - Configure 5 slugs (`bonsai`, `kit`, `systeme`, `make`, `keeper`) with **Passthrough Query Params** enabled.
+- **Cloudflare Redirect Rules (`go.[domain]`):**
+  - Add `CNAME` record `go` -> `*.pages.dev` (**Proxied / orange cloud ON**).
+  - Configure 5 `302` Redirect Rules (`bonsai`, `kit`, `systeme`, `make`, `keeper`) — see `docs/05-handoffs/HANDOFF-005-affiliate-redirect-rules.md` for Static fallback vs. Dynamic `concat()` query-string preservation.
 
 ---
 
