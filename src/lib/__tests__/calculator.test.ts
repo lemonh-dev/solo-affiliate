@@ -67,6 +67,7 @@ describe('SOLO-STACK-US-001 G05 Verification Suite', () => {
     expect(res.estimatedHoursSavedPerWeek).toBe(2.5);
     expect(res.annualTimeValueSaved).toBe(13000);
     expect(res.estimatedAnnualTaxWriteOff).toBe(72);
+    expect(res.totalFirstYearImpact).toBe(13252);
   });
 
   it('TC-001 Edge Case: flags when user stack is already lean', () => {

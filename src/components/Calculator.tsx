@@ -449,12 +449,12 @@ export default function Calculator({
                     </p>
                   </div>
                   <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3">
-                    <p className="text-xs text-slate-600">Est. Tax Write-Off</p>
+                    <p className="text-xs text-slate-600">Est. Tax Deduction</p>
                     <p className="mt-0.5 font-mono text-lg font-bold tabular-nums text-[var(--color-primary-navy)]">
-                      +{formatUSD(result.estimatedAnnualTaxWriteOff)}
+                      {formatUSD(result.estimatedAnnualTaxWriteOff)}
                     </p>
                     <p className="text-[11px] text-slate-500">
-                      At {taxBracketPercent}% bracket
+                      At {taxBracketPercent}% bracket (not added to total)
                     </p>
                   </div>
                 </div>

@@ -63,7 +63,7 @@ export async function generateAuditPdfReport(
   doc.text(
     `Direct Software Savings: ${formatCurrency(result.annualSoftwareSavings)}/yr   |   Time ROI: +${formatCurrency(
       result.annualTimeValueSaved
-    )}/yr   |   Est. Tax Write-Off: +${formatCurrency(result.estimatedAnnualTaxWriteOff)}/yr`,
+    )}/yr   |   Est. Tax Deduction: ${formatCurrency(result.estimatedAnnualTaxWriteOff)}/yr`,
     margin + 6,
     y + 28
   );
