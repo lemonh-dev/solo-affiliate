@@ -46,6 +46,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  const reportRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/reports/2026-us-solopreneur-saas-bloat-report/`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+  ];
+
   const toolRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/tools/`,
@@ -68,5 +77,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticRoutes, ...toolRoutes, ...nicheRoutes];
+  return [...staticRoutes, ...reportRoutes, ...toolRoutes, ...nicheRoutes];
 }

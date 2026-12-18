@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 
 interface SiteHeaderProps {
-  active?: 'home' | 'tools' | 'niche';
+  active?: 'home' | 'tools' | 'niche' | 'reports';
 }
 
 export default function SiteHeader({ active = 'home' }: SiteHeaderProps) {

@@ -9,6 +9,7 @@
 - Pricing Data Source: Updated monthly via verified public SaaS entry-tier pricing (USD) in `src/data/pricing-data.json`.
 
 ## Primary Interactive Tools & Pages
+- [2026 US Solopreneur SaaS Bloat Report](https://solostacklm.com/reports/2026-us-solopreneur-saas-bloat-report/): Independent 40-niche benchmark showing ~$145/mo legacy spend vs. ~$45/mo lean stacks (~$1,205/yr avg savings, ~$48,192/yr combined) and 2026 IRS Schedule C Line 27b, Line 9, and Line 30 deductions.
 - [Main Subscription Bloat Calculator](https://solostacklm.com/): Interactive audit tool with shareable URL query state (?t=...&c=...&r=...&h=...&tx=...).
 - [Free Solopreneur Calculators Hub](https://solostacklm.com/tools/): Directory of all 8 free 2026 financial, pricing, and US Schedule C tax tools.
 - [Minimum Hourly Rate & Time ROI Calculator](https://solostacklm.com/tools/hourly-rate-roi-calculator/): Calculate minimum billable hourly rate and annual automation Time ROI (`Hours Saved/Week * 52 * Hourly Rate`).
