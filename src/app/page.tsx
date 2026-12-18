@@ -40,8 +40,12 @@ export default function HomePage() {
 
       <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-card)] py-12">
         <div className="mx-auto max-w-6xl px-4 text-center">
-          <span className="inline-block rounded-full border border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--color-primary-navy)]">
-            2026 US Solopreneur Benchmark Tool • 100% Free
+          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-accent-gold-hover)] bg-[var(--color-accent-gold)] px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[var(--color-primary-navy)] shadow-sm ring-4 ring-[var(--color-accent-gold)]/25">
+            <span
+              className="h-2 w-2 rounded-full bg-[var(--color-primary-navy)]"
+              aria-hidden="true"
+            />
+            <span>2026 US Solopreneur Benchmark Tool • 100% Free</span>
           </span>
           <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-[var(--color-primary-navy)] sm:text-5xl">
             Stop Paying Enterprise Prices for a One-Person Business
