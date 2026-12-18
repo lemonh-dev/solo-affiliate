@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Contact Us | SoloStackLM',
-  description: 'Get in touch with the SoloStackLM team for pricing updates, partnerships, or support.',
-  alternates: {
-    canonical: '/contact/',
-  },
-};
+  description:
+    'Get in touch with the SoloStackLM team for pricing updates, partnerships, or support.',
+  path: '/contact/',
+});
 
 export default function ContactPage() {
   return (

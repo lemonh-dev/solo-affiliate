@@ -1,16 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
+import { buildPageMetadata } from '@/lib/seo';
 import { FREE_TOOLS_CATALOG, ToolCategory } from '@/lib/tools/tool-catalog';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Free 2026 Solopreneur Financial & Tax Calculators (8 Tools) | SoloStackLM',
   description:
     'Free instant calculators for US freelancers, consultants, and creators: hourly rate ROI, email list cost break-even, 2026 quarterly taxes, mileage, and S-Corp savings.',
-  alternates: {
-    canonical: '/tools/',
-  },
-};
+  path: '/tools/',
+});
 
 const CATEGORIES: ToolCategory[] = [
   'Freelance Pricing & Operations',

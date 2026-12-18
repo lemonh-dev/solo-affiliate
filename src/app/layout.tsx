@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import SiteFooter from '@/components/SiteFooter';
+import { DEFAULT_OG_IMAGE_PATH, DEFAULT_OG_IMAGES, SITE_NAME } from '@/lib/seo';
 import './globals.css';
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://solostacklm.com').replace(/\/+$/, '');
@@ -13,8 +14,14 @@ export const metadata: Metadata = {
   description:
     'Audit overlapping SaaS subscriptions, quantify Hourly Rate ROI, and estimate US Schedule C tax write-offs in under 30 seconds.',
   openGraph: {
-    siteName: 'SoloStackLM',
+    siteName: SITE_NAME,
     type: 'website',
+    url: '/',
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [DEFAULT_OG_IMAGE_PATH],
   },
   icons: {
     icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],

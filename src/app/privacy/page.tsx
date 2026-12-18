@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Privacy Policy | SoloStackLM',
-  description: 'Privacy Policy detailing client-side calculation processing, email newsletter opt-in, and CCPA/CAN-SPAM rights.',
-  alternates: {
-    canonical: '/privacy/',
-  },
-};
+  description:
+    'Privacy Policy detailing client-side calculation processing, email newsletter opt-in, and CCPA/CAN-SPAM rights.',
+  path: '/privacy/',
+});
 
 export default function PrivacyPage() {
   return (

@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
 import ToolPageShell from '@/components/ToolPageShell';
 import HourlyRateRoiTool from '@/components/tools/HourlyRateRoiTool';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Minimum Hourly Rate & Time ROI Calculator (2026) | SoloStackLM',
   description:
     'Calculate your true minimum freelance hourly rate after vacation and non-billable admin time, plus the annual Time ROI of workflow automation.',
-  alternates: {
-    canonical: '/tools/hourly-rate-roi-calculator/',
-  },
-};
+  path: '/tools/hourly-rate-roi-calculator/',
+});
 
 export default function HourlyRateRoiCalculatorPage() {
   return (

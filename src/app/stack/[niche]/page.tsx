@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import CalculatorClientShell from '@/components/CalculatorClientShell';
 import SiteHeader from '@/components/SiteHeader';
 import { getNicheBySlug, SOLOPRENEUR_NICHES } from '@/data/niches';
+import { buildPageMetadata } from '@/lib/seo';
 import { getContextualToolsForNiche } from '@/lib/tools/tool-catalog';
 
 interface PageProps {
@@ -21,13 +22,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const niche = getNicheBySlug(slug);
   if (!niche) return {};
 
-  return {
+  return buildPageMetadata({
     title: `Best Lean Tech Stack for ${niche.roleLabel} (2026 Cost Audit) | SoloStackLM`,
     description: `${niche.summary} Compare real monthly SaaS pricing and calculate your annual savings.`,
-    alternates: {
-      canonical: `/stack/${niche.slug}/`,
-    },
-  };
+    path: `/stack/${niche.slug}/`,
+  });
 }
 
 export default async function NicheStackPage({ params }: PageProps) {

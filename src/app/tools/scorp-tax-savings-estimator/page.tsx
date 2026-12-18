@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
 import ToolPageShell from '@/components/ToolPageShell';
 import SCorpTaxSavingsTool from '@/components/tools/SCorpTaxSavingsTool';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'S-Corp vs. Sole Proprietor Tax Savings Estimator (2026) | SoloStackLM',
   description:
     'Compare 2026 Sole Proprietor 15.3% SE tax against S-Corp Reasonable Salary FICA tax and payroll overhead for high-earning consultants and developers.',
-  alternates: {
-    canonical: '/tools/scorp-tax-savings-estimator/',
-  },
-};
+  path: '/tools/scorp-tax-savings-estimator/',
+});
 
 export default function SCorpTaxSavingsEstimatorPage() {
   return (

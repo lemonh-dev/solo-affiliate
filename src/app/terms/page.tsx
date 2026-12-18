@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Terms of Service & FTC Affiliate Disclosure | SoloStackLM',
-  description: 'Terms of use, financial/tax estimate disclaimers, and FTC affiliate disclosure for SoloStackLM.',
-  alternates: {
-    canonical: '/terms/',
-  },
-};
+  description:
+    'Terms of use, financial/tax estimate disclaimers, and FTC affiliate disclosure for SoloStackLM.',
+  path: '/terms/',
+});
 
 export default function TermsPage() {
   return (

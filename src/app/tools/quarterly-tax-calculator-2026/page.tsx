@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
 import ToolPageShell from '@/components/ToolPageShell';
 import QuarterlyTax2026Tool from '@/components/tools/QuarterlyTax2026Tool';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: '2026 Quarterly Estimated Tax & SE Tax Calculator | SoloStackLM',
   description:
     'Calculate your 2026 IRS Form 1040-ES quarterly tax payments, 15.3% self-employment tax ($184,500 SS cap), and 50% SE deduction for Apr 15, Jun 15, Sep 15, and Jan 15.',
-  alternates: {
-    canonical: '/tools/quarterly-tax-calculator-2026/',
-  },
-};
+  path: '/tools/quarterly-tax-calculator-2026/',
+});
 
 export default function QuarterlyTaxCalculator2026Page() {
   return (

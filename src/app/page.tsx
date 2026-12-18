@@ -3,15 +3,14 @@ import Link from 'next/link';
 import CalculatorClientShell from '@/components/CalculatorClientShell';
 import SiteHeader from '@/components/SiteHeader';
 import { SOLOPRENEUR_NICHES } from '@/data/niches';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Solopreneur Stack & Subscription Bloat Calculator (2026) | SoloStackLM',
   description:
     'Audit overlapping SaaS subscriptions, calculate your Hourly Rate ROI, and estimate US Schedule C software tax write-offs in under 30 seconds.',
-  alternates: {
-    canonical: '/',
-  },
-};
+  path: '/',
+});
 
 export default function HomePage() {
   const jsonLd = {

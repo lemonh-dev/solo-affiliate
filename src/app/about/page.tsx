@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'About SoloStackLM | Independent SaaS Benchmarking for Solopreneurs',
-  description: 'Learn how SoloStackLM calculates SaaS consolidation savings, time ROI, and software benchmarks for one-person businesses.',
-  alternates: {
-    canonical: '/about/',
-  },
-};
+  description:
+    'Learn how SoloStackLM calculates SaaS consolidation savings, time ROI, and software benchmarks for one-person businesses.',
+  path: '/about/',
+});
 
 export default function AboutPage() {
   return (
