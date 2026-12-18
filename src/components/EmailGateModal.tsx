@@ -95,9 +95,31 @@ export default function EmailGateModal({
           headers: { Accept: 'application/json' },
         });
 
-        if (!response.ok) {
-          throw new Error('Subscription endpoint returned an error.');
+        let responsePayload: {
+          status?: string;
+          errors?: { fields?: string[]; messages?: string[] };
+        } | null = null;
+
+        try {
+          responsePayload = await response.json();
+        } catch {
+          // Non-JSON response body (e.g. HTML 404/500 page)
         }
+
+        if (!response.ok || responsePayload?.status === 'failed') {
+          const kitErrorDetail =
+            responsePayload?.errors?.messages?.[0] || `HTTP ${response.status}`;
+          console.error('[EmailGateModal] Kit subscription request failed:', {
+            httpStatus: response.status,
+            kitStatus: responsePayload?.status ?? null,
+            error: kitErrorDetail,
+          });
+          throw new Error(`Subscription endpoint returned an error (${kitErrorDetail}).`);
+        }
+      } else {
+        console.warn(
+          '[EmailGateModal] Skipping Kit submission: NEXT_PUBLIC_KIT_FORM_ID is not configured.'
+        );
       }
 
       pushTrackingEvent('pdf_lead_captured', {
@@ -107,7 +129,8 @@ export default function EmailGateModal({
 
       await generateAuditPdfReport(result, input, shareUrl, parsed.data.firstName);
       setStatus('success');
-    } catch {
+    } catch (err) {
+      console.error('[EmailGateModal] Lead submission error:', err);
       setStatus('error');
       setErrorMessage(
         'We had trouble connecting to the email server. Please try again or download the PDF below.'
