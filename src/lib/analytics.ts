@@ -7,7 +7,8 @@ declare global {
 export type TrackingEventName =
   | 'tool_selected'
   | 'savings_calculated'
-  | 'affiliate_link_clicked';
+  | 'affiliate_link_clicked'
+  | 'pdf_lead_captured';
 
 export const AFFILIATE_VALUE_MAP: Record<string, number> = {
   bonsai: 15,
@@ -42,11 +43,14 @@ export function trackToolSelected(
   toolId: string,
   selectedCount: number,
   placementSubId: string,
-  isCustom = false
+  isCustom = false,
+  selectedTools?: string[]
 ): void {
   pushTrackingEvent('tool_selected', {
     tool_id: toolId,
+    tool_count: selectedCount,
     selected_count: selectedCount,
+    ...(selectedTools ? { selected_tools: selectedTools.join(',') } : {}),
     is_custom: isCustom,
     subid: placementSubId,
     value: 1,

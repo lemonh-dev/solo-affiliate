@@ -81,13 +81,15 @@ describe('analytics', () => {
     });
   });
 
-  it('tracks tool_selected and savings_calculated events with VBB values', () => {
-    trackToolSelected('calendly', 4, 'calc_main_card');
+  it('tracks tool_selected, savings_calculated, and pdf_lead_captured events', () => {
+    trackToolSelected('calendly', 4, 'calc_main_card', false, ['calendly', 'docusign', 'freshbooks', 'zapier']);
     expect(window.dataLayer![0]).toMatchObject({
       event: 'tool_selected',
       currency: 'USD',
       tool_id: 'calendly',
+      tool_count: 4,
       selected_count: 4,
+      selected_tools: 'calendly,docusign,freshbooks,zapier',
       is_custom: false,
       subid: 'calc_main_card',
       value: 1,
@@ -107,6 +109,17 @@ describe('analytics', () => {
       tool_count: 4,
       subid: 'calc_main_card',
       value: 2,
+    });
+
+    pushTrackingEvent('pdf_lead_captured', {
+      annual_savings: 960,
+      recommended_tools: 'bonsai,make',
+    });
+    expect(window.dataLayer![2]).toMatchObject({
+      event: 'pdf_lead_captured',
+      currency: 'USD',
+      annual_savings: 960,
+      recommended_tools: 'bonsai,make',
     });
   });
 });

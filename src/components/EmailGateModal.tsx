@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { z } from 'zod';
+import { pushTrackingEvent } from '@/lib/analytics';
 import { CalculationResult } from '@/lib/calculator';
 import { generateAuditPdfReport } from '@/lib/pdf-export';
 import { CalculatorInput } from '@/lib/schema';
@@ -98,6 +99,11 @@ export default function EmailGateModal({
           throw new Error('Subscription endpoint returned an error.');
         }
       }
+
+      pushTrackingEvent('pdf_lead_captured', {
+        annual_savings: result.annualSoftwareSavings,
+        recommended_tools: result.recommendedStacks.map((s) => s.id).join(','),
+      });
 
       await generateAuditPdfReport(result, input, shareUrl, parsed.data.firstName);
       setStatus('success');

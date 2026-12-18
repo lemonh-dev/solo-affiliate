@@ -133,7 +133,13 @@ export default function Calculator({
   ]);
 
   useEffect(() => {
-    if (!hasUserInteractedRef.current || result.activeTools.length === 0) return;
+    if (
+      !hasUserInteractedRef.current ||
+      result.activeTools.length === 0 ||
+      result.annualSoftwareSavings <= 0
+    ) {
+      return;
+    }
     const trackingKey = `${result.annualSoftwareSavings}|${result.totalFirstYearImpact}|${result.activeTools.length}|${placementSubId}`;
     if (lastTrackedSavingsKeyRef.current === trackingKey) return;
 
@@ -162,8 +168,13 @@ export default function Calculator({
       ? selectedToolIds.filter((id) => id !== toolId)
       : [...selectedToolIds, toolId];
     setSelectedToolIds(nextToolIds);
-    if (!isCurrentlySelected) {
-      trackToolSelected(toolId, nextToolIds.length + customTools.length, placementSubId, false);
+    const nextTotalCount = nextToolIds.length + customTools.length;
+    if (!isCurrentlySelected && nextTotalCount >= 2) {
+      const selectedTools = [
+        ...nextToolIds,
+        ...customTools.map((ct) => ct.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')),
+      ];
+      trackToolSelected(toolId, nextTotalCount, placementSubId, false, selectedTools);
     }
   };
 
@@ -184,12 +195,15 @@ export default function Calculator({
     hasUserInteractedRef.current = true;
     const nextCustomTools = [...customTools, { name: trimmedName, monthlyPrice: parsedPrice }];
     setCustomTools(nextCustomTools);
-    trackToolSelected(
-      trimmedName.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
-      selectedToolIds.length + nextCustomTools.length,
-      placementSubId,
-      true
-    );
+    const nextTotalCount = selectedToolIds.length + nextCustomTools.length;
+    if (nextTotalCount >= 2) {
+      const customSlug = trimmedName.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      const selectedTools = [
+        ...selectedToolIds,
+        ...nextCustomTools.map((ct) => ct.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')),
+      ];
+      trackToolSelected(customSlug, nextTotalCount, placementSubId, true, selectedTools);
+    }
     setCustomName('');
     setCustomPrice('');
     setCustomError(null);
