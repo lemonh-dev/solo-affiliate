@@ -163,7 +163,7 @@ export async function generateAuditPdfReport(
   );
   y += 5.5;
   doc.text(
-    `• Estimated US Effective Tax Bracket: ${input.taxBracketPercent}% (Schedule C Software Business Expense)`,
+    `• Estimated US Effective Tax Bracket: ${input.taxBracketPercent}% (IRS Schedule C Form 1040 — Line 27b / Line 18)`,
     margin + 2,
     y
   );

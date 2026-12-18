@@ -30,4 +30,14 @@ describe('url-state', () => {
     const parsed = parseCalculatorStateFromSearchParams('?c=%E0%A4%A:15,Valid%20Tool:29');
     expect(parsed.customTools).toEqual([{ name: 'Valid Tool', monthlyPrice: 29 }]);
   });
+
+  it('accepts only 22, 24, and 32 tax brackets and falls back to 24 on invalid tx query values', () => {
+    expect(parseCalculatorStateFromSearchParams('?tx=22').taxBracketPercent).toBe(22);
+    expect(parseCalculatorStateFromSearchParams('?tx=24').taxBracketPercent).toBe(24);
+    expect(parseCalculatorStateFromSearchParams('?tx=32').taxBracketPercent).toBe(32);
+    expect(parseCalculatorStateFromSearchParams('?tx=99').taxBracketPercent).toBe(24);
+    expect(parseCalculatorStateFromSearchParams('?tx=abc').taxBracketPercent).toBe(24);
+    expect(parseCalculatorStateFromSearchParams('?tx=').taxBracketPercent).toBe(24);
+    expect(parseCalculatorStateFromSearchParams('').taxBracketPercent).toBe(24);
+  });
 });

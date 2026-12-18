@@ -17,7 +17,7 @@ export default function ScheduleCDeductionChecklistPage() {
       toolSlug="schedule-c-deduction-checklist"
       badgeText="40-Niche IRS Schedule C Checklist"
       title="Profession-Specific Schedule C Deduction Checklist"
-      subtitle="Select your solo profession to pre-load relevant IRS Schedule C deduction lines—including 50% business meals (Line 24b) and software subscriptions (Line 27b)."
+      subtitle="Select your solo profession to pre-load relevant IRS Schedule C (Form 1040) deduction lines—including 50% business meals (Line 24b) and ordinary and necessary software subscriptions on Line 27b (Other Expenses) or Line 18 (Office Expense)."
       jsonLdName="Profession-Specific Schedule C Deduction Checklist"
       jsonLdDescription="Free interactive 2026 IRS Schedule C tax deduction checklist covering 40 US solopreneur and freelancer professions."
       isTaxTool={true}

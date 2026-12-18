@@ -615,7 +615,7 @@
       "defaultTaxBracketPercent": 24,
       "avgBloatedMonthlySpend": 81,
       "faqQuestion": "How do 1099 freelancers deduct software subscriptions on IRS Schedule C?",
-      "faqAnswer": "Business software used for your 1099 trade is reported on Schedule C (Line 18 Office Expense or Line 27a/b Other Expenses). Consolidating into Bonsai ($25/mo) + Keeper Tax ($20/mo) cuts bloat and automates write-off tracking."
+      "faqAnswer": "Ordinary and necessary business software used for your 1099 trade is reported on IRS Schedule C (Form 1040) — Line 27b (Other Expenses) or Line 18 (Office Expense). Consolidating into Bonsai ($25/mo) + Keeper Tax ($20/mo) cuts bloat and automates write-off tracking."
     },
     {
       "slug": "ecommerce-seller",

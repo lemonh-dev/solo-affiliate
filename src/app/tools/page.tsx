@@ -110,32 +110,6 @@ export default function ToolsHubPage() {
           </Link>
         </div>
       </section>
-
-      <footer className="border-t border-slate-200 bg-white py-10 text-xs text-slate-500">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row">
-          <p>© 2026 SoloStackLM. Independent software benchmarking for US solopreneurs.</p>
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-wrap gap-5 font-medium text-slate-600"
-          >
-            <Link href="/" className="hover:text-[var(--color-primary-navy)]">
-              Stack Calculator
-            </Link>
-            <Link href="/about" className="hover:text-[var(--color-primary-navy)]">
-              About
-            </Link>
-            <Link href="/contact" className="hover:text-[var(--color-primary-navy)]">
-              Contact
-            </Link>
-            <Link href="/privacy" className="hover:text-[var(--color-primary-navy)]">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-[var(--color-primary-navy)]">
-              Terms &amp; FTC Disclosure
-            </Link>
-          </nav>
-        </div>
-      </footer>
     </main>
   );
 }

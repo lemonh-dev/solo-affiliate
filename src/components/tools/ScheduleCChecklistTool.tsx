@@ -114,7 +114,6 @@ export default function ScheduleCChecklistTool() {
         const formData = new FormData();
         formData.append('email_address', parsed.data.email);
         formData.append('fields[schedule_c_niche]', nicheSlug);
-        formData.append('fields[schedule_c_total]', String(result.totalDeductibleAmount));
         await fetch(`https://app.kit.com/forms/${kitFormId}/subscriptions`, {
           method: 'POST',
           body: formData,
@@ -259,7 +258,7 @@ export default function ScheduleCChecklistTool() {
             onClick={() => setIsPdfModalOpen(true)}
             className="mt-5 w-full rounded-[8px] border-2 border-[var(--color-primary-navy)] bg-white px-4 py-3 text-center text-sm font-bold text-[var(--color-primary-navy)] transition-colors hover:bg-[#F1F5F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
           >
-            {pdfDownloaded ? 'âœ“ Checklist PDF Downloaded (Export Again)' : 'Download Checklist PDF'}
+            {pdfDownloaded ? '✓ Checklist PDF Downloaded (Export Again)' : 'Download Checklist PDF'}
           </button>
         </div>
       </div>
@@ -282,7 +281,7 @@ export default function ScheduleCChecklistTool() {
                 aria-label="Close modal"
                 className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-[var(--color-primary-navy)]"
               >
-                âœ•
+                ✕
               </button>
             </div>
             <p className="mt-1 text-xs text-slate-600">

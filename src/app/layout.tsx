@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
+import SiteFooter from '@/components/SiteFooter';
 import './globals.css';
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://solostacklm.com').replace(/\/+$/, '');
@@ -29,7 +30,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[var(--bg-canvas)] font-sans text-[var(--color-primary-navy)] antialiased"
+        className="flex min-h-screen flex-col bg-[var(--bg-canvas)] font-sans text-[var(--color-primary-navy)] antialiased"
       >
         {isValidGtmId && (
           <Script id="gtm-script" strategy="afterInteractive">
@@ -50,7 +51,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             />
           </noscript>
         )}
-        {children}
+        <div className="flex-1">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );

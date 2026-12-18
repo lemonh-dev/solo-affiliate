@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import {
   trackAffiliateClick,
   trackSavingsCalculated,
@@ -485,8 +486,10 @@ export default function Calculator({
             )}
 
             <p className="mt-3 text-[11px] leading-relaxed text-slate-600">
-              *Tax write-off estimates are for informational purposes only; consult a licensed CPA
-              regarding IRS Schedule C deductions.
+              *Ordinary and necessary business software subscriptions are generally reported on{' '}
+              <strong>IRS Schedule C (Form 1040)</strong> — <strong>Line 27b (Other Expenses)</strong>{' '}
+              or <strong>Line 18 (Office Expense)</strong>. Tax write-off estimates are for
+              informational purposes only; consult a licensed CPA.
             </p>
           </div>
 
@@ -496,9 +499,16 @@ export default function Calculator({
                 Recommended Lean Tech Stack
               </h3>
 
-              <p className="mt-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-warm-ivory)] px-2.5 py-1.5 text-[11px] leading-snug text-slate-700">
-                <strong>FTC Disclosure:</strong> Some links below are affiliate links. If you
-                upgrade through them, we may earn a commission at zero extra cost to you.
+              <p className="mt-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-warm-ivory)] px-2.5 py-1.5 text-[11px] italic leading-snug text-slate-700">
+                Disclosure: We may earn a commission from partner links below at no additional cost
+                to you. See our{' '}
+                <Link
+                  href="/terms"
+                  className="font-semibold text-[var(--color-primary-navy)] underline"
+                >
+                  Terms &amp; FTC Disclosure
+                </Link>
+                .
               </p>
 
               <div className="mt-4 space-y-3">

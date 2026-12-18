@@ -86,7 +86,8 @@ export const SCHEDULE_C_LINES: ScheduleCLineDefinition[] = [
     id: 'line-27b',
     lineNumber: 'Line 27b',
     label: 'Software & SaaS Subscriptions',
-    description: 'CRM, email marketing, automation, AI tools, cloud storage, bookkeeping',
+    description:
+      'Ordinary & necessary business software on IRS Schedule C (Form 1040) Line 27b (Other Expenses) or Line 18 (Office Expense): CRM, email, automation, AI tools, cloud storage',
     deductibleMultiplier: 1,
     defaultAnnualAmount: 1800,
   },

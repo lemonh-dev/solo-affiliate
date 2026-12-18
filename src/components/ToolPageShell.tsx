@@ -129,10 +129,16 @@ export default function ToolPageShell({
           </div>
 
           <div className="border-t border-[var(--border-subtle)] pt-6">
-            <p className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-warm-ivory)] px-3 py-2 text-xs leading-snug text-slate-700">
-              <strong>FTC Disclosure:</strong> Some links below are affiliate links via our
-              tracking domain (go.solostacklm.com). If you sign up or upgrade through them, SoloStackLM
-              may earn a commission at zero extra cost to you.
+            <p className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-warm-ivory)] px-3 py-2 text-xs italic leading-snug text-slate-700">
+              Disclosure: We may earn a commission from partner links below at no additional cost
+              to you. See our{' '}
+              <Link
+                href="/terms"
+                className="font-semibold text-[var(--color-primary-navy)] underline"
+              >
+                Terms &amp; FTC Disclosure
+              </Link>
+              .
             </p>
 
             <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -185,32 +191,6 @@ export default function ToolPageShell({
           </div>
         </div>
       </section>
-
-      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-card)] py-10 text-xs text-slate-500">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row">
-          <p>© 2026 SoloStackLM. Independent software benchmarking for US solopreneurs.</p>
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-wrap gap-5 font-medium text-slate-600"
-          >
-            <Link href="/" className="hover:text-[var(--color-primary-navy)]">
-              Stack Calculator
-            </Link>
-            <Link href="/about" className="hover:text-[var(--color-primary-navy)]">
-              About
-            </Link>
-            <Link href="/contact" className="hover:text-[var(--color-primary-navy)]">
-              Contact
-            </Link>
-            <Link href="/privacy" className="hover:text-[var(--color-primary-navy)]">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-[var(--color-primary-navy)]">
-              Terms &amp; FTC Disclosure
-            </Link>
-          </nav>
-        </div>
-      </footer>
     </main>
   );
 }
