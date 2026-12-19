@@ -36,6 +36,7 @@ describe('url-state', () => {
     expect(parseCalculatorStateFromSearchParams('?tx=24').taxBracketPercent).toBe(24);
     expect(parseCalculatorStateFromSearchParams('?tx=32').taxBracketPercent).toBe(32);
     expect(parseCalculatorStateFromSearchParams('?tx=99').taxBracketPercent).toBe(24);
+    expect(parseCalculatorStateFromSearchParams('?tx=99', [], 75, 32).taxBracketPercent).toBe(24);
     expect(parseCalculatorStateFromSearchParams('?tx=abc').taxBracketPercent).toBe(24);
     expect(parseCalculatorStateFromSearchParams('?tx=').taxBracketPercent).toBe(24);
     expect(parseCalculatorStateFromSearchParams('').taxBracketPercent).toBe(24);

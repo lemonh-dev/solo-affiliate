@@ -85,9 +85,14 @@ export function parseCalculatorStateFromSearchParams(
       ? parsedHours
       : null;
 
-  const rawTax = Number(params.get('tx'));
-  const taxBracketPercent =
-    rawTax === 22 || rawTax === 24 || rawTax === 32 ? rawTax : defaultTaxBracketPercent;
+  const rawTaxParam = params.get('tx');
+  const rawTax = rawTaxParam !== null && rawTaxParam.trim() !== '' ? Number(rawTaxParam) : NaN;
+  const taxBracketPercent: 22 | 24 | 32 =
+    rawTax === 22 || rawTax === 24 || rawTax === 32
+      ? rawTax
+      : rawTaxParam !== null
+        ? 24
+        : defaultTaxBracketPercent;
 
   return CalculatorInputSchema.parse({
     selectedToolIds,

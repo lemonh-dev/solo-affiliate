@@ -47,7 +47,7 @@ export async function generateAuditPdfReport(
 
   doc.setFillColor(253, 251, 247);
   doc.setDrawColor(214, 183, 108);
-  doc.roundedRect(margin, y, contentWidth, 34, 3, 3, 'FD');
+  doc.roundedRect(margin, y, contentWidth, 45, 3, 3, 'FD');
 
   doc.setTextColor(4, 120, 87);
   doc.setFont('helvetica', 'bold');
@@ -61,14 +61,22 @@ export async function generateAuditPdfReport(
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.text(
-    `Direct Software Savings: ${formatCurrency(result.annualSoftwareSavings)}/yr   |   Time ROI: +${formatCurrency(
-      result.annualTimeValueSaved
-    )}/yr   |   Est. Tax Deduction: ${formatCurrency(result.estimatedAnnualTaxWriteOff)}/yr`,
+    `Direct Software Savings: ${formatCurrency(result.annualSoftwareSavings)} / yr`,
     margin + 6,
-    y + 28
+    y + 27
+  );
+  doc.text(
+    `Time ROI: +${formatCurrency(result.annualTimeValueSaved)} / yr`,
+    margin + 6,
+    y + 33
+  );
+  doc.text(
+    `Est. Tax Write-Off: +${formatCurrency(result.estimatedAnnualTaxWriteOff)} / yr (${input.taxBracketPercent}% bracket on ${formatCurrency(result.leanAnnualCost)}/yr lean stack — IRS Schedule C Line 27b)`,
+    margin + 6,
+    y + 39
   );
 
-  y += 44;
+  y += 55;
 
   doc.setTextColor(43, 43, 86);
   doc.setFont('helvetica', 'bold');
@@ -148,7 +156,7 @@ export async function generateAuditPdfReport(
   doc.setTextColor(43, 43, 86);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(12);
-  doc.text('3. Time ROI & US Tax Deduction Assumptions', margin, y);
+  doc.text('3. Time ROI & US Tax Write-Off Assumptions', margin, y);
   y += 6;
 
   doc.setFont('helvetica', 'normal');
@@ -192,7 +200,7 @@ export async function generateAuditPdfReport(
     footerY
   );
   doc.text(
-    'Tax Disclaimer: Deduction figures are estimates for informational purposes only. Consult a licensed CPA for IRS compliance.',
+    'Tax Disclaimer: Estimates for informational purposes only; consult a CPA (IRS Schedule C Line 27b / Line 18).',
     margin,
     footerY + 4
   );

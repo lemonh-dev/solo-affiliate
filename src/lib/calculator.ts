@@ -116,7 +116,7 @@ export function calculateSolopreneurStack(rawInput: Partial<CalculatorInput>): C
   );
 
   const totalFirstYearImpact = Number(
-    (annualSoftwareSavings + annualTimeValueSaved).toFixed(2)
+    (annualSoftwareSavings + annualTimeValueSaved + estimatedAnnualTaxWriteOff).toFixed(2)
   );
 
   return {

@@ -67,7 +67,37 @@ describe('SOLO-STACK-US-001 G05 Verification Suite', () => {
     expect(res.estimatedHoursSavedPerWeek).toBe(2.5);
     expect(res.annualTimeValueSaved).toBe(13000);
     expect(res.estimatedAnnualTaxWriteOff).toBe(72);
-    expect(res.totalFirstYearImpact).toBe(13252);
+    expect(res.totalFirstYearImpact).toBe(13324);
+  });
+
+  it('WBS 0.1 Parity: identical tools and 24% bracket produce identical tax write-off and total impact on Home and /stack/[niche]', () => {
+    const homeResult = calculateSolopreneurStack({
+      selectedToolIds: ['calendly', 'docusign', 'freshbooks'],
+      hourlyRate: 75,
+      taxBracketPercent: 24,
+      placementSubId: 'home_main_calc',
+    });
+
+    const courseCreatorResult = calculateSolopreneurStack({
+      selectedToolIds: ['calendly', 'docusign', 'freshbooks'],
+      hourlyRate: 75,
+      taxBracketPercent: 24,
+      placementSubId: 'seo_course-creator',
+    });
+
+    expect(courseCreatorResult.annualSoftwareSavings).toBe(homeResult.annualSoftwareSavings);
+    expect(courseCreatorResult.annualTimeValueSaved).toBe(homeResult.annualTimeValueSaved);
+    expect(courseCreatorResult.estimatedAnnualTaxWriteOff).toBe(homeResult.estimatedAnnualTaxWriteOff);
+    expect(courseCreatorResult.totalFirstYearImpact).toBe(homeResult.totalFirstYearImpact);
+    expect(homeResult.totalFirstYearImpact).toBe(
+      Number(
+        (
+          homeResult.annualSoftwareSavings +
+          homeResult.annualTimeValueSaved +
+          homeResult.estimatedAnnualTaxWriteOff
+        ).toFixed(2)
+      )
+    );
   });
 
   it('TC-001 Edge Case: flags when user stack is already lean', () => {

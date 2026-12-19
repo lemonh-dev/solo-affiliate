@@ -402,9 +402,9 @@ export default function Calculator({
                 ))}
               </div>
               <p className="mt-1.5 text-xs text-slate-500">
-                Software write-off value:{' '}
+                Est. Tax Write-Off:{' '}
                 <strong className="font-mono tabular-nums text-slate-700">
-                  {formatUSD(result.estimatedAnnualTaxWriteOff)}/yr
+                  +{formatUSD(result.estimatedAnnualTaxWriteOff)}/yr
                 </strong>
               </p>
             </div>
@@ -442,10 +442,12 @@ export default function Calculator({
             ) : (
               <>
                 <div className="mt-4">
-                  <p className="text-sm font-medium text-slate-700">Direct Software Savings</p>
-                  <p className="font-mono text-4xl font-extrabold tracking-tight tabular-nums text-[var(--color-savings)]">
-                    {formatUSD(result.annualSoftwareSavings)}
-                    <span className="text-base font-normal text-slate-600">/yr</span>
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    TOTAL 1ST-YEAR OPTIMIZATION IMPACT
+                  </p>
+                  <p className="mt-1 font-mono text-4xl font-extrabold tracking-tight tabular-nums text-[var(--color-savings)]">
+                    {formatUSD(result.totalFirstYearImpact)}
+                    <span className="text-base font-normal text-slate-600"> / yr</span>
                   </p>
                   <p className="mt-1 text-xs text-slate-600">
                     Current: <span className="font-mono line-through text-[var(--color-bloat)]">{formatUSD(result.currentMonthlyCost)}/mo</span>{' '}
@@ -453,43 +455,51 @@ export default function Calculator({
                   </p>
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--color-accent-gold)]/40 pt-4">
-                  <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3">
-                    <p className="text-xs text-slate-600">Hourly Rate ROI</p>
-                    <p className="mt-0.5 font-mono text-lg font-bold tabular-nums text-[var(--color-primary-navy)]">
-                      +{formatUSD(result.annualTimeValueSaved)}
-                    </p>
-                    <p className="text-[11px] text-slate-500">
-                      {result.estimatedHoursSavedPerWeek}h/wk reclaimed
-                    </p>
-                  </div>
-                  <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3">
-                    <p className="text-xs text-slate-600">Est. Tax Deduction</p>
-                    <p className="mt-0.5 font-mono text-lg font-bold tabular-nums text-[var(--color-primary-navy)]">
-                      {formatUSD(result.estimatedAnnualTaxWriteOff)}
-                    </p>
-                    <p className="text-[11px] text-slate-500">
-                      At {taxBracketPercent}% bracket (not added to total)
+                <div className="mt-5 space-y-2.5 border-t border-[var(--color-accent-gold)]/40 pt-4">
+                  <div className="flex items-center justify-between gap-3 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5">
+                    <div>
+                      <p className="text-xs font-semibold text-slate-700">Direct Software Savings</p>
+                      <p className="text-[11px] text-slate-500">
+                        {formatUSD(result.monthlySoftwareSavings)}/mo subscription reduction
+                      </p>
+                    </div>
+                    <p className="shrink-0 font-mono text-base font-bold tabular-nums text-[var(--color-savings)]">
+                      {formatUSD(result.annualSoftwareSavings)}/yr
                     </p>
                   </div>
-                </div>
 
-                <div className="mt-4 rounded-[8px] bg-[var(--color-primary-navy)] px-4 py-2.5 text-white">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="font-medium">Total 1st-Year Value Impact:</span>
-                    <span className="font-mono text-lg font-extrabold tabular-nums text-[var(--color-accent-gold)]">
-                      {formatUSD(result.totalFirstYearImpact)}
-                    </span>
+                  <div className="flex items-center justify-between gap-3 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5">
+                    <div>
+                      <p className="text-xs font-semibold text-slate-700">Time ROI</p>
+                      <p className="text-[11px] text-slate-500">
+                        {result.estimatedHoursSavedPerWeek}h/wk reclaimed at {formatUSD(hourlyRate)}/hr
+                      </p>
+                    </div>
+                    <p className="shrink-0 font-mono text-base font-bold tabular-nums text-[var(--color-primary-navy)]">
+                      +{formatUSD(result.annualTimeValueSaved)}/yr
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2.5">
+                    <div>
+                      <p className="text-xs font-semibold text-slate-700">Est. Tax Write-Off</p>
+                      <p className="text-[11px] text-slate-500">
+                        {taxBracketPercent}% bracket on {formatUSD(result.leanAnnualCost)}/yr lean stack (IRS Schedule C Line 27b)
+                      </p>
+                    </div>
+                    <p className="shrink-0 font-mono text-base font-bold tabular-nums text-[var(--color-primary-navy)]">
+                      +{formatUSD(result.estimatedAnnualTaxWriteOff)}/yr
+                    </p>
                   </div>
                 </div>
               </>
             )}
 
             <p className="mt-3 text-[11px] leading-relaxed text-slate-600">
-              *Ordinary and necessary business software subscriptions are generally reported on{' '}
+              *Estimates for informational purposes only; consult a CPA. Ordinary and necessary
+              business software subscriptions are generally reported on{' '}
               <strong>IRS Schedule C (Form 1040)</strong> — <strong>Line 27b (Other Expenses)</strong>{' '}
-              or <strong>Line 18 (Office Expense)</strong>. Tax write-off estimates are for
-              informational purposes only; consult a licensed CPA.
+              or <strong>Line 18 (Office Expense)</strong>.
             </p>
           </div>
 
