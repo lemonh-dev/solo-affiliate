@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import SiteSearch from '@/components/SiteSearch';
 
 interface SiteHeaderProps {
   active?: 'home' | 'tools' | 'niche' | 'reports';
@@ -20,6 +21,7 @@ export default function SiteHeader({ active = 'home' }: SiteHeaderProps) {
         </Link>
 
         <nav aria-label="Primary navigation" className="flex items-center gap-2 sm:gap-3">
+          <SiteSearch />
           <Link
             href="/"
             className={`rounded-[6px] px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)] ${
