@@ -49,29 +49,41 @@ export async function generateAuditPdfReport(
   doc.setDrawColor(214, 183, 108);
   doc.roundedRect(margin, y, contentWidth, 45, 3, 3, 'FD');
 
-  doc.setTextColor(4, 120, 87);
+  doc.setTextColor(result.cashSavingsMonthly > 0 ? 4 : 43, result.cashSavingsMonthly > 0 ? 120 : 43, result.cashSavingsMonthly > 0 ? 87 : 86);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
-  doc.text('TOTAL 1ST-YEAR OPTIMIZATION IMPACT', margin + 6, y + 8);
+  doc.text(
+    result.cashSavingsMonthly > 0
+      ? 'POTENTIAL CASH SAVINGS (SEPARATE FROM TIME & TAX)'
+      : 'SUBSCRIPTION AUDIT SUMMARY',
+    margin + 6,
+    y + 8
+  );
 
-  doc.setFontSize(20);
-  doc.text(`${formatCurrency(result.totalFirstYearImpact)} / yr`, margin + 6, y + 19);
+  doc.setFontSize(18);
+  doc.text(
+    result.cashSavingsMonthly > 0
+      ? `${formatCurrency(result.cashSavingsMonthly)}/mo (${formatCurrency(result.cashSavingsYearly)}/yr)`
+      : `Current: ${formatCurrency(result.currentMonthlyCost)}/mo | Lean: ${formatCurrency(result.leanMonthlyCost)}/mo`,
+    margin + 6,
+    y + 18
+  );
 
   doc.setTextColor(51, 65, 85);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.text(
-    `Direct Software Savings: ${formatCurrency(result.annualSoftwareSavings)} / yr`,
+    `Current Stack: ${formatCurrency(result.currentMonthlyCost)}/mo | Recommended Lean Stack: ${formatCurrency(result.leanMonthlyCost)}/mo`,
     margin + 6,
     y + 27
   );
   doc.text(
-    `Time ROI: +${formatCurrency(result.annualTimeValueSaved)} / yr`,
+    `Optional Time Value (separate, not cash): ${formatCurrency(result.annualTimeValueSaved)}/yr (${result.estimatedHoursSavedPerWeek} hrs/wk at ${formatCurrency(input.hourlyRate)}/hr)`,
     margin + 6,
     y + 33
   );
   doc.text(
-    `Est. Tax Write-Off: +${formatCurrency(result.estimatedAnnualTaxWriteOff)} / yr (${input.taxBracketPercent}% bracket on ${formatCurrency(result.leanAnnualCost)}/yr lean stack — IRS Schedule C Line 27b)`,
+    `Estimated Tax Effect (separate): ${formatCurrency(result.estimatedAnnualTaxWriteOff)}/yr (${input.taxBracketPercent}% bracket on ${formatCurrency(result.leanAnnualCost)}/yr lean stack)`,
     margin + 6,
     y + 39
   );

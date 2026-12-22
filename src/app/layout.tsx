@@ -10,9 +10,9 @@ const isValidGtmId = /^GTM-[A-Z0-9]+$/i.test(gtmId);
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'SoloStackLM | Solopreneur Tech Stack & Subscription Bloat Calculator',
+  title: 'Solopreneur Subscription Calculator: Find Your SaaS Bloat | SoloStackLM',
   description:
-    'Audit overlapping SaaS subscriptions, quantify Hourly Rate ROI, and estimate US Schedule C tax write-offs in under 30 seconds.',
+    'Select the software you already pay for. See your monthly subscription bloat, potential cash savings, time value, and estimated Schedule C tax effect. Free, with no signup required to view your result.',
   openGraph: {
     siteName: SITE_NAME,
     type: 'website',

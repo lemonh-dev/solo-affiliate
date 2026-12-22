@@ -6,27 +6,71 @@ import { SOLOPRENEUR_NICHES } from '@/data/niches';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Solopreneur Stack & Subscription Bloat Calculator (2026) | SoloStackLM',
+  title: 'Solopreneur Subscription Calculator: Find Your SaaS Bloat | SoloStackLM',
   description:
-    'Audit overlapping SaaS subscriptions, calculate your Hourly Rate ROI, and estimate US Schedule C software tax write-offs in under 30 seconds.',
+    'Select the software you already pay for. See your monthly subscription bloat, potential cash savings, time value, and estimated Schedule C tax effect. Free, with no signup required to view your result.',
   path: '/',
 });
+
+const FAQ_ITEMS = [
+  {
+    question: 'Is this calculator free to use?',
+    answer:
+      'Yes. The calculator is free to use and requires no account or email signup to view your full audit, cash savings estimate, time value, and estimated tax effect.',
+  },
+  {
+    question: 'Do I need to switch to every recommended tool?',
+    answer:
+      'No. The recommendations highlight where your current subscriptions overlap so you can compare workflows, plan limits, and migration effort before making any changes.',
+  },
+  {
+    question: 'Why is time value shown separately from cash savings?',
+    answer:
+      'Reclaimed admin hours are an optional productivity estimate, not guaranteed cash income. Keeping time value separate ensures your subscription savings stay realistic and transparent.',
+  },
+  {
+    question: 'Are business software subscriptions tax-deductible?',
+    answer:
+      'Ordinary and necessary software used for a US sole proprietorship or freelance business is generally deductible on IRS Schedule C (Form 1040). Tax rules vary by situation, so confirm deductibility with a qualified CPA.',
+  },
+  {
+    question: 'Are the listed tool prices guaranteed?',
+    answer:
+      'No. Listed prices reflect publicly listed standard tiers as of our last update, and software vendors change prices and plan limits over time. Always confirm current pricing on the vendor website before subscribing.',
+  },
+];
 
 export default function HomePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'Solopreneur Subscription Bloat Calculator',
-    url: 'https://solostacklm.com/',
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
-    description:
-      'Free calculator helping US solopreneurs, freelancers, and creators consolidate overlapping SaaS tools and calculate time and tax savings.',
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        name: 'Solopreneur Subscription Calculator',
+        url: 'https://solostacklm.com/',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+        description:
+          'Free calculator helping US solopreneurs find overlapping SaaS subscriptions, estimate potential cash savings, and view time value and Schedule C tax effects separately.',
+      },
+      {
+        '@type': 'FAQPage',
+        url: 'https://solostacklm.com/',
+        mainEntity: FAQ_ITEMS.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      },
+    ],
   };
 
   return (
@@ -45,19 +89,97 @@ export default function HomePage() {
               className="h-2 w-2 rounded-full bg-[var(--color-primary-navy)]"
               aria-hidden="true"
             />
-            <span>2026 US Solopreneur Benchmark Tool • 100% Free</span>
+            <span>FREE SOLOPRENEUR SOFTWARE AUDIT</span>
           </span>
           <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-[var(--color-primary-navy)] sm:text-5xl">
             Stop Paying Enterprise Prices for a One-Person Business
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-slate-600 sm:text-lg">
-            Audit your monthly SaaS bloat, quantify reclaimed admin hours at your hourly rate, and
-            estimate your Schedule C tax deduction—no signup required.
+            Select the tools you already pay for. We will show where subscriptions overlap, what a
+            leaner stack could cost, and how much cash you could keep each month.
           </p>
+          <p className="mt-3 text-sm font-medium text-slate-700">
+            Free to use. No signup required to see your result.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#calculator-inputs"
+              className="rounded-[8px] bg-[var(--color-primary-navy)] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[var(--color-primary-navy-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)] focus-visible:ring-offset-2"
+            >
+              Start my audit
+            </a>
+            <a
+              href="#audit-results"
+              className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-3 text-sm font-semibold text-[var(--color-primary-navy)] transition-colors hover:border-[var(--color-accent-gold-hover)] hover:bg-[var(--bg-warm-ivory)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)] focus-visible:ring-offset-2"
+            >
+              See an example
+            </a>
+          </div>
         </div>
       </header>
 
-      <CalculatorClientShell placementSubId="home_main_calc" />
+      <CalculatorClientShell placementSubId="home_main_calc" startInExampleMode />
+
+      {/* HOW THIS ESTIMATE WORKS */}
+      <section
+        aria-label="How this estimate works"
+        className="mx-auto max-w-6xl px-4 pt-2 pb-6"
+      >
+        <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-sm sm:p-8">
+          <h2 className="text-xl font-bold text-[var(--color-primary-navy)]">
+            How this estimate works
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">
+            We keep direct subscription cash savings, optional time value, and estimated tax effects
+            separate so you can evaluate each figure on its own merits.
+          </p>
+          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-warm-ivory)] p-4">
+              <h3 className="text-sm font-bold text-[var(--color-primary-navy)]">Cash savings</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
+                Your current monthly subscriptions minus the monthly cost of the recommended lean
+                stack, multiplied by 12 for the yearly figure. Optional tools you did not match with
+                are excluded from the lean stack total.
+              </p>
+            </div>
+            <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-warm-ivory)] p-4">
+              <h3 className="text-sm font-bold text-[var(--color-primary-navy)]">Time value</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
+                Estimated admin hours saved per week multiplied by your hourly rate and 52 weeks.
+                This is an optional productivity estimate—never guaranteed income and never added to
+                cash savings.
+              </p>
+            </div>
+            <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-warm-ivory)] p-4">
+              <h3 className="text-sm font-bold text-[var(--color-primary-navy)]">Tax effect</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
+                Your annual lean stack cost multiplied by your selected federal tax bracket. It
+                estimates the potential tax value of deductible business software on Schedule C and
+                is never presented as switching savings.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ SECTION */}
+      <section aria-label="Frequently asked questions" className="mx-auto max-w-6xl px-4 py-6">
+        <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-sm sm:p-8">
+          <h2 className="text-xl font-bold text-[var(--color-primary-navy)]">
+            Frequently asked questions
+          </h2>
+          <dl className="mt-5 divide-y divide-slate-200">
+            {FAQ_ITEMS.map((item) => (
+              <div key={item.question} className="py-4 first:pt-0 last:pb-0">
+                <dt className="text-sm font-bold text-[var(--color-primary-navy)]">
+                  {item.question}
+                </dt>
+                <dd className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-6xl px-4 pt-6">
         <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 shadow-sm">

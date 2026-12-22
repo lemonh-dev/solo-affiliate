@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { z } from 'zod';
-import { pushTrackingEvent } from '@/lib/analytics';
+import { pushTrackingEvent, trackEmailSubmit } from '@/lib/analytics';
 import { CalculationResult } from '@/lib/calculator';
 import { generateAuditPdfReport } from '@/lib/pdf-export';
 import { CalculatorInput } from '@/lib/schema';
@@ -84,6 +84,13 @@ export default function EmailGateModal({
       if (parsed.data.firstName) {
         formData.append('first_name', parsed.data.firstName);
       }
+      formData.append('fields[current_stack_monthly]', String(result.currentMonthlyCost));
+      formData.append('fields[lean_stack_monthly]', String(result.leanMonthlyCost));
+      formData.append('fields[cash_savings_monthly]', String(result.cashSavingsMonthly));
+      formData.append(
+        'fields[selected_tools]',
+        result.activeTools.map((t) => t.name).join(', ')
+      );
       formData.append('fields[stack_annual_savings]', String(result.annualSoftwareSavings));
       formData.append('fields[recommended_tools]', result.recommendedStacks.map((s) => s.id).join(','));
       formData.append('fields[share_stack_url]', shareUrl);
@@ -122,6 +129,7 @@ export default function EmailGateModal({
         );
       }
 
+      trackEmailSubmit('pdf_email_modal');
       pushTrackingEvent('pdf_lead_captured', {
         annual_savings: result.annualSoftwareSavings,
         recommended_tools: result.recommendedStacks.map((s) => s.id).join(','),
@@ -168,8 +176,9 @@ export default function EmailGateModal({
               Your PDF Audit Is Downloading!
             </h3>
             <p className="mt-2 text-sm text-slate-600">
-              We also sent your <strong>Solopreneur OS Notion Template + 5 Make Blueprints</strong>{' '}
-              to <strong className="text-[var(--color-primary-navy)]">{email}</strong>.
+              Your audit summary has been saved for{' '}
+              <strong className="text-[var(--color-primary-navy)]">{email}</strong>. Check your
+              inbox if confirmation or automated delivery is enabled on our list.
             </p>
             <div className="mt-6 flex flex-col gap-2.5">
               <button

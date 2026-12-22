@@ -11,6 +11,8 @@ export const PRICING_DATA = PricingDataSchema.parse(rawPricingData);
 
 export interface RecommendedStackItem extends LeanStackTool {
   replacesToolNames: string[];
+  replacedToolsMonthlyCost: number;
+  overlapCount: number;
   monthlyNetSavings: number;
   affiliateUrl: string;
 }
@@ -20,15 +22,27 @@ export interface CalculationResult {
   currentMonthlyCost: number;
   currentAnnualCost: number;
   recommendedStacks: RecommendedStackItem[];
+  overlapCount: number;
   leanMonthlyCost: number;
   leanAnnualCost: number;
+  /** Signed monthly cash difference: currentMonthlyCost - leanMonthlyCost (negative if lean costs more) */
+  cashSavingsMonthly: number;
+  /** Signed yearly cash difference: cashSavingsMonthly * 12 */
+  cashSavingsYearly: number;
+  /** Positive-only monthly cash savings (Math.max(0, cashSavingsMonthly)) */
   monthlySoftwareSavings: number;
+  /** Positive-only yearly cash savings (Math.max(0, cashSavingsYearly)) */
   annualSoftwareSavings: number;
   estimatedHoursSavedPerWeek: number;
   annualTimeValueSaved: number;
   estimatedAnnualTaxWriteOff: number;
-  totalFirstYearImpact: number;
   isAlreadyLean: boolean;
+}
+
+export function getPartnerAffiliateUrl(slug: string, placementSubId: string): string {
+  return `${PRICING_DATA.meta.affiliateBaseDomain}/${slug}?subid=${encodeURIComponent(
+    placementSubId
+  )}`;
 }
 
 export function calculateSolopreneurStack(rawInput: Partial<CalculatorInput>): CalculationResult {
@@ -75,17 +89,21 @@ export function calculateSolopreneurStack(rawInput: Partial<CalculatorInput>): C
     const replacedTools = matchedKnownTools.filter((t) =>
       lean.replacesCategories.includes(t.category)
     );
-    const replacedCost = replacedTools.reduce((sum, t) => sum + t.monthlyPrice, 0);
+    const replacedCost = Number(
+      replacedTools.reduce((sum, t) => sum + t.monthlyPrice, 0).toFixed(2)
+    );
 
     return {
       ...lean,
       replacesToolNames: replacedTools.map((t) => t.name),
+      replacedToolsMonthlyCost: replacedCost,
+      overlapCount: replacedTools.length,
       monthlyNetSavings: Number((replacedCost - lean.monthlyPrice).toFixed(2)),
-      affiliateUrl: `${PRICING_DATA.meta.affiliateBaseDomain}/${lean.affiliateSlug}?subid=${encodeURIComponent(
-        input.placementSubId
-      )}`,
+      affiliateUrl: getPartnerAffiliateUrl(lean.affiliateSlug, input.placementSubId),
     };
   });
+
+  const overlapCount = recommendedStacks.reduce((sum, s) => sum + s.overlapCount, 0);
 
   const uncoveredToolsCost =
     matchedKnownTools
@@ -97,7 +115,10 @@ export function calculateSolopreneurStack(rawInput: Partial<CalculatorInput>): C
   const leanMonthlyCost = Number((recommendedMonthlyCost + uncoveredToolsCost).toFixed(2));
   const leanAnnualCost = Number((leanMonthlyCost * 12).toFixed(2));
 
-  const monthlySoftwareSavings = Number(Math.max(0, currentMonthlyCost - leanMonthlyCost).toFixed(2));
+  const cashSavingsMonthly = Number((currentMonthlyCost - leanMonthlyCost).toFixed(2));
+  const cashSavingsYearly = Number((cashSavingsMonthly * 12).toFixed(2));
+
+  const monthlySoftwareSavings = Number(Math.max(0, cashSavingsMonthly).toFixed(2));
   const annualSoftwareSavings = Number((monthlySoftwareSavings * 12).toFixed(2));
 
   const autoCalculatedHours = recommendedStacks.reduce(
@@ -115,23 +136,21 @@ export function calculateSolopreneurStack(rawInput: Partial<CalculatorInput>): C
     (leanAnnualCost * (input.taxBracketPercent / 100)).toFixed(2)
   );
 
-  const totalFirstYearImpact = Number(
-    (annualSoftwareSavings + annualTimeValueSaved + estimatedAnnualTaxWriteOff).toFixed(2)
-  );
-
   return {
     activeTools,
     currentMonthlyCost,
     currentAnnualCost,
     recommendedStacks,
+    overlapCount,
     leanMonthlyCost,
     leanAnnualCost,
+    cashSavingsMonthly,
+    cashSavingsYearly,
     monthlySoftwareSavings,
     annualSoftwareSavings,
     estimatedHoursSavedPerWeek,
     annualTimeValueSaved,
     estimatedAnnualTaxWriteOff,
-    totalFirstYearImpact,
-    isAlreadyLean: currentMonthlyCost > 0 && monthlySoftwareSavings <= 0,
+    isAlreadyLean: currentMonthlyCost > 0 && cashSavingsMonthly <= 0,
   };
 }

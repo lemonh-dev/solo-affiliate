@@ -54,7 +54,7 @@ const EXPECTED_40_SLUGS = [
 ];
 
 describe('SOLO-STACK-US-001 G05 Verification Suite', () => {
-  it('TC-001 & TC-002 & TC-003: consolidates overlapping tools and computes ROI + Tax accurately', () => {
+  it('TC-001 & TC-002 & TC-003: consolidates overlapping tools and computes Cash, Time, and Tax separately', () => {
     const res = calculateSolopreneurStack({
       selectedToolIds: ['calendly', 'docusign', 'freshbooks'],
       hourlyRate: 100,
@@ -63,14 +63,107 @@ describe('SOLO-STACK-US-001 G05 Verification Suite', () => {
 
     expect(res.currentMonthlyCost).toBe(46);
     expect(res.leanMonthlyCost).toBe(25);
+    expect(res.cashSavingsMonthly).toBe(21);
+    expect(res.cashSavingsYearly).toBe(252);
     expect(res.annualSoftwareSavings).toBe(252);
     expect(res.estimatedHoursSavedPerWeek).toBe(2.5);
     expect(res.annualTimeValueSaved).toBe(13000);
     expect(res.estimatedAnnualTaxWriteOff).toBe(72);
-    expect(res.totalFirstYearImpact).toBe(13324);
+    expect('totalFirstYearImpact' in res).toBe(false);
   });
 
-  it('WBS 0.1 Parity: identical tools and 24% bracket produce identical tax write-off and total impact on Home and /stack/[niche]', () => {
+  it('Validation Case: $75.99 -> $37 separates cash savings ($38.99/mo, $467.88/yr), time value ($19,500/yr), and tax effect ($106.56/yr)', () => {
+    const res = calculateSolopreneurStack({
+      selectedToolIds: ['calendly', 'docusign', 'freshbooks', 'zapier'],
+      hourlyRate: 75,
+      taxBracketPercent: 24,
+    });
+
+    expect(res.currentMonthlyCost).toBe(75.99);
+    expect(res.leanMonthlyCost).toBe(37);
+    expect(res.leanAnnualCost).toBe(444);
+    expect(res.cashSavingsMonthly).toBe(38.99);
+    expect(res.cashSavingsYearly).toBe(467.88);
+    expect(res.estimatedHoursSavedPerWeek).toBe(5);
+    expect(res.annualTimeValueSaved).toBe(19500);
+    expect(res.estimatedAnnualTaxWriteOff).toBe(106.56);
+    expect(res.overlapCount).toBe(4);
+    expect('totalFirstYearImpact' in res).toBe(false);
+  });
+
+  it('Edge Case — Zero overlap: excludes optional partners from lean stack total', () => {
+    const res = calculateSolopreneurStack({
+      selectedToolIds: [],
+      customTools: [{ name: 'Notion', monthlyPrice: 15 }],
+      hourlyRate: 75,
+      taxBracketPercent: 24,
+    });
+
+    expect(res.currentMonthlyCost).toBe(15);
+    expect(res.leanMonthlyCost).toBe(15);
+    expect(res.cashSavingsMonthly).toBe(0);
+    expect(res.cashSavingsYearly).toBe(0);
+    expect(res.overlapCount).toBe(0);
+    expect(res.recommendedStacks).toHaveLength(0);
+    expect(res.isAlreadyLean).toBe(true);
+  });
+
+  it('Edge Case — 1 overlap with negative savings: reports negative cash difference honestly and excludes optional Make.com', () => {
+    const res = calculateSolopreneurStack({
+      selectedToolIds: ['calendly'],
+    });
+
+    expect(res.currentMonthlyCost).toBe(12);
+    expect(res.leanMonthlyCost).toBe(25);
+    expect(res.cashSavingsMonthly).toBe(-13);
+    expect(res.cashSavingsYearly).toBe(-156);
+    expect(res.monthlySoftwareSavings).toBe(0);
+    expect(res.annualSoftwareSavings).toBe(0);
+    expect(res.overlapCount).toBe(1);
+    expect(res.recommendedStacks.map((s) => s.id)).toEqual(['bonsai']);
+    expect(res.isAlreadyLean).toBe(true);
+  });
+
+  it('Edge Case — 1 overlap with positive savings: HoneyBook ($59) vs Bonsai ($25)', () => {
+    const res = calculateSolopreneurStack({
+      selectedToolIds: ['honeybook'],
+    });
+
+    expect(res.currentMonthlyCost).toBe(59);
+    expect(res.leanMonthlyCost).toBe(25);
+    expect(res.cashSavingsMonthly).toBe(34);
+    expect(res.cashSavingsYearly).toBe(408);
+    expect(res.overlapCount).toBe(1);
+    expect(res.recommendedStacks.map((s) => s.id)).toEqual(['bonsai']);
+    expect(res.isAlreadyLean).toBe(false);
+  });
+
+  it('Edge Case — 2+ overlaps with optional automation partner excluded from lean stack total', () => {
+    const res = calculateSolopreneurStack({
+      selectedToolIds: ['calendly', 'docusign'],
+    });
+
+    expect(res.currentMonthlyCost).toBe(27);
+    expect(res.leanMonthlyCost).toBe(25);
+    expect(res.cashSavingsMonthly).toBe(2);
+    expect(res.cashSavingsYearly).toBe(24);
+    expect(res.overlapCount).toBe(2);
+    expect(res.recommendedStacks.map((s) => s.id)).toEqual(['bonsai']);
+  });
+
+  it('Edge Case — Automation only excludes optional Bonsai from lean stack total', () => {
+    const res = calculateSolopreneurStack({
+      selectedToolIds: ['zapier'],
+    });
+
+    expect(res.currentMonthlyCost).toBe(29.99);
+    expect(res.leanMonthlyCost).toBe(12);
+    expect(res.cashSavingsMonthly).toBe(17.99);
+    expect(res.overlapCount).toBe(1);
+    expect(res.recommendedStacks.map((s) => s.id)).toEqual(['make']);
+  });
+
+  it('WBS 0.1 Parity: identical tools and 24% bracket produce identical figures on Home and /stack/[niche]', () => {
     const homeResult = calculateSolopreneurStack({
       selectedToolIds: ['calendly', 'docusign', 'freshbooks'],
       hourlyRate: 75,
@@ -85,27 +178,10 @@ describe('SOLO-STACK-US-001 G05 Verification Suite', () => {
       placementSubId: 'seo_course-creator',
     });
 
+    expect(courseCreatorResult.cashSavingsMonthly).toBe(homeResult.cashSavingsMonthly);
     expect(courseCreatorResult.annualSoftwareSavings).toBe(homeResult.annualSoftwareSavings);
     expect(courseCreatorResult.annualTimeValueSaved).toBe(homeResult.annualTimeValueSaved);
     expect(courseCreatorResult.estimatedAnnualTaxWriteOff).toBe(homeResult.estimatedAnnualTaxWriteOff);
-    expect(courseCreatorResult.totalFirstYearImpact).toBe(homeResult.totalFirstYearImpact);
-    expect(homeResult.totalFirstYearImpact).toBe(
-      Number(
-        (
-          homeResult.annualSoftwareSavings +
-          homeResult.annualTimeValueSaved +
-          homeResult.estimatedAnnualTaxWriteOff
-        ).toFixed(2)
-      )
-    );
-  });
-
-  it('TC-001 Edge Case: flags when user stack is already lean', () => {
-    const res = calculateSolopreneurStack({
-      selectedToolIds: ['calendly'],
-    });
-    expect(res.isAlreadyLean).toBe(true);
-    expect(res.annualSoftwareSavings).toBe(0);
   });
 
   it('TC-004 Security: sanitizes malicious or out-of-bounds URL query parameters', () => {

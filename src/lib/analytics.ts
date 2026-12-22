@@ -5,7 +5,11 @@ declare global {
 }
 
 export type TrackingEventName =
+  | 'calculator_start'
   | 'tool_selected'
+  | 'result_view'
+  | 'affiliate_click'
+  | 'email_submit'
   | 'savings_calculated'
   | 'affiliate_link_clicked'
   | 'pdf_lead_captured';
@@ -39,17 +43,33 @@ export function pushTrackingEvent(
   });
 }
 
+export function trackCalculatorStart(toolName: string, placementSubId?: string): void {
+  pushTrackingEvent('calculator_start', {
+    tool_name: toolName,
+    ...(placementSubId ? { subid: placementSubId } : {}),
+  });
+}
+
 export function trackToolSelected(
   toolId: string,
   selectedCount: number,
   placementSubId: string,
   isCustom = false,
-  selectedTools?: string[]
+  selectedTools?: string[],
+  options?: {
+    toolName?: string;
+    currentStackMonthly?: number;
+  }
 ): void {
   pushTrackingEvent('tool_selected', {
     tool_id: toolId,
+    tool_name: options?.toolName ?? toolId,
     tool_count: selectedCount,
     selected_count: selectedCount,
+    selected_tool_count: selectedCount,
+    ...(options?.currentStackMonthly !== undefined
+      ? { current_stack_monthly: options.currentStackMonthly }
+      : {}),
     ...(selectedTools ? { selected_tools: selectedTools.join(',') } : {}),
     is_custom: isCustom,
     subid: placementSubId,
@@ -57,27 +77,65 @@ export function trackToolSelected(
   });
 }
 
+export function trackResultView(params: {
+  currentStackMonthly: number;
+  leanStackMonthly: number;
+  cashSavingsMonthly: number;
+  overlapCount: number;
+  placementSubId?: string;
+}): void {
+  pushTrackingEvent('result_view', {
+    current_stack_monthly: params.currentStackMonthly,
+    lean_stack_monthly: params.leanStackMonthly,
+    cash_savings_monthly: params.cashSavingsMonthly,
+    overlap_count: params.overlapCount,
+    ...(params.placementSubId ? { subid: params.placementSubId } : {}),
+  });
+}
+
 export function trackSavingsCalculated(params: {
   annualSoftwareSavings: number;
-  totalFirstYearImpact: number;
   selectedToolCount: number;
   placementSubId: string;
 }): void {
-  const { annualSoftwareSavings, totalFirstYearImpact, selectedToolCount, placementSubId } =
-    params;
+  const { annualSoftwareSavings, selectedToolCount, placementSubId } = params;
   pushTrackingEvent('savings_calculated', {
     annual_savings: annualSoftwareSavings,
-    total_first_year_impact: totalFirstYearImpact,
     tool_count: selectedToolCount,
     subid: placementSubId,
     value: annualSoftwareSavings > 0 ? 2 : 0.5,
   });
 }
 
-export function trackAffiliateClick(slug: string, placementSubId: string): void {
+export function trackAffiliateClick(
+  slug: string,
+  placementSubId: string,
+  context?: {
+    placement?: 'recommendation_card' | 'sticky_cta';
+    overlapCount?: number;
+    cashSavingsMonthly?: number;
+  }
+): void {
+  if (context?.placement) {
+    pushTrackingEvent('affiliate_click', {
+      partner: slug,
+      placement: context.placement,
+      overlap_count: context.overlapCount ?? 0,
+      cash_savings_monthly: context.cashSavingsMonthly ?? 0,
+      subid: placementSubId,
+      value: AFFILIATE_VALUE_MAP[slug] ?? 10,
+    });
+  }
+
   pushTrackingEvent('affiliate_link_clicked', {
     tool_slug: slug,
     subid: placementSubId,
     value: AFFILIATE_VALUE_MAP[slug] ?? 10,
+  });
+}
+
+export function trackEmailSubmit(placement: string): void {
+  pushTrackingEvent('email_submit', {
+    placement,
   });
 }
