@@ -40,7 +40,8 @@ export interface CalculationResult {
 }
 
 export function getPartnerAffiliateUrl(slug: string, placementSubId: string): string {
-  return `${PRICING_DATA.meta.affiliateBaseDomain}/${slug}?subid=${encodeURIComponent(
+  const trackingParam = slug === 'systeme' ? 'tk' : 'subid';
+  return `${PRICING_DATA.meta.affiliateBaseDomain}/${slug}?${trackingParam}=${encodeURIComponent(
     placementSubId
   )}`;
 }

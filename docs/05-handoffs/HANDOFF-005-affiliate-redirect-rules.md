@@ -10,7 +10,7 @@
 
 ## 1. Current Affiliate Redirect Matrix (`go.solostacklm.com`)
 
-Trên website `solostacklm.com`, toàn bộ nút chuyển đổi CTA đều đi qua tên miền phụ **`https://go.solostacklm.com/<slug>`** (không hardcode URL gốc trong mã nguồn — cấu hình tại `src/data/pricing-data.json`). Mọi cập nhật URL đích được thực hiện trực tiếp tại **Cloudflare Dashboard → `solostacklm.com` → Rules → Redirect Rules** với mã **`302 Temporary Redirect`** và giữ nguyên truyền tham số `?subid={niche}_{placement}`.
+Trên website `solostacklm.com`, toàn bộ nút chuyển đổi CTA đều đi qua tên miền phụ **`https://go.solostacklm.com/<slug>`** (không hardcode URL gốc trong mã nguồn — cấu hình tại `src/data/pricing-data.json`). Mọi cập nhật URL đích được thực hiện trực tiếp tại **Cloudflare Dashboard → `solostacklm.com` → Rules → Redirect Rules** với mã **`302 Temporary Redirect`** và giữ nguyên truyền tham số tracking (`?tk={niche}_{placement}` cho `systeme` theo chuẩn Systeme.io affiliate tag; `?subid={niche}_{placement}` cho các đối tác còn lại).
 
 | Slug | Public Link on Website | Rule Name (Cloudflare) | Destination URL (To Set Now) | Status | Action Required |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -58,7 +58,7 @@ Zone: `solostacklm.com` (`42e486cbe147986d24700490b3f82e4f`), Ruleset: `216558d8
 
 | Slug | Rule ID | Mode | Verified HTTP Status | Verified `Location` (`?subid=test_check`) |
 | :--- | :--- | :--- | :--- | :--- |
-| `systeme` | `378d0645477d4378a464b502bc26ff3f` | Dynamic (`preserve_query_string: false`) | `302 Found` | `https://systeme.io/?sa=sa0288994811fd92026b8ea3a96e07466ee112f51c&subid=test_check` |
+| `systeme` | `378d0645477d4378a464b502bc26ff3f` | Dynamic (`preserve_query_string: false`) | `302 Found` | `https://systeme.io/?sa=sa0288994811fd92026b8ea3a96e07466ee112f51c&tk=test_check` *(khi truyền `?tk=test_check`)* |
 | `make` | `b0380189e7794186be63dffe5305b8aa` | Dynamic (`preserve_query_string: false`) | `302 Found` | `https://www.make.com/en/register?pc=solostacklm&subid=test_check` |
 | `keeper` | `449389a5c958409ea5852bd47ef87f53` | Static (`preserve_query_string: true`) | `302 Found` | `https://www.keepertax.com/?subid=test_check` |
 | `kit` | `cbffece6111b4cf0bd2112e3a19f41f6` | Static (`preserve_query_string: true`) | `302 Found` | `https://kit.com/?subid=test_check` |

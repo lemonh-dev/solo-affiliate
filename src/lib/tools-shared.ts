@@ -1,4 +1,4 @@
-import { PRICING_DATA } from './calculator';
+import { getPartnerAffiliateUrl } from './calculator';
 
 export interface AffiliateCtaItem {
   slug: 'make' | 'bonsai' | 'kit' | 'systeme' | 'keeper';
@@ -9,7 +9,7 @@ export interface AffiliateCtaItem {
 }
 
 export function buildAffiliateUrl(slug: string, subId: string): string {
-  return `${PRICING_DATA.meta.affiliateBaseDomain}/${slug}?subid=${encodeURIComponent(subId)}`;
+  return getPartnerAffiliateUrl(slug, subId);
 }
 
 export function buildMainCalculatorUrl(options?: {

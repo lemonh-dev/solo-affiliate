@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import rawPricingData from '@/data/pricing-data.json';
 import { SOLOPRENEUR_NICHES } from '@/data/niches';
 import { generateStaticParams } from '@/app/stack/[niche]/page';
-import { calculateSolopreneurStack } from '../calculator';
+import { calculateSolopreneurStack, getPartnerAffiliateUrl } from '../calculator';
+import { buildAffiliateUrl } from '../tools-shared';
 import { PricingDataSchema } from '../schema';
 import { parseCalculatorStateFromSearchParams } from '../url-state';
 
@@ -218,7 +219,27 @@ describe('SOLO-STACK-US-001 G05 Verification Suite', () => {
       });
       expect(result.recommendedStacks.length).toBeGreaterThan(0);
       expect(result.annualSoftwareSavings).toBeGreaterThan(0);
-      expect(result.recommendedStacks.every((s) => s.affiliateUrl.includes(`subid=seo_${niche.slug}`))).toBe(true);
+      expect(
+        result.recommendedStacks.every((s) => {
+          const expectedParam = s.affiliateSlug === 'systeme' ? 'tk' : 'subid';
+          return s.affiliateUrl.includes(`${expectedParam}=seo_${niche.slug}`);
+        })
+      ).toBe(true);
     });
+  });
+
+  it('Affiliate Tracking Params: uses ?tk= for Systeme.io and ?subid= for other partners', () => {
+    expect(getPartnerAffiliateUrl('systeme', 'seo_course-creator')).toBe(
+      'https://go.solostacklm.com/systeme?tk=seo_course-creator'
+    );
+    expect(buildAffiliateUrl('systeme', 'tool_creator_net_margin')).toBe(
+      'https://go.solostacklm.com/systeme?tk=tool_creator_net_margin'
+    );
+    expect(getPartnerAffiliateUrl('make', 'home_main_calc')).toBe(
+      'https://go.solostacklm.com/make?subid=home_main_calc'
+    );
+    expect(buildAffiliateUrl('bonsai', 'tool_hourly_roi')).toBe(
+      'https://go.solostacklm.com/bonsai?subid=tool_hourly_roi'
+    );
   });
 });
