@@ -6,9 +6,9 @@ import { SOLOPRENEUR_NICHES } from '@/data/niches';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Solopreneur Subscription Calculator: Find Your SaaS Bloat | SoloStackLM',
+  title: 'Solopreneur SaaS Bloat & Subscription Calculator | SoloStackLM',
   description:
-    'Select the software you already pay for. See your monthly subscription bloat, potential cash savings, time value, and estimated Schedule C tax effect. Free, with no signup required to view your result.',
+    'Audit your solopreneur software stack to find SaaS bloat, monthly cash savings, time value, and estimated Schedule C tax effects. Free, no signup required.',
   path: '/',
 });
 

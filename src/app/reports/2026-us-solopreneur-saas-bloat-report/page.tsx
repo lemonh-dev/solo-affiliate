@@ -7,9 +7,9 @@ const REPORT_PATH = '/reports/2026-us-solopreneur-saas-bloat-report/';
 const CANONICAL_URL = `https://solostacklm.com${REPORT_PATH}`;
 
 const REPORT_TITLE =
-  '2026 US Solopreneur SaaS Bloat Report: 40-Niche Cost Audit | SoloStackLM';
+  '2026 US Solopreneur SaaS Bloat Report (40 Niches) | SoloStackLM';
 const REPORT_DESCRIPTION =
-  'Independent 2026 benchmark of 40 US solopreneur tech stacks. One-person businesses spend ~$145/mo on legacy SaaS and can save ~$1,205/yr per niche (~$48,192 combined) while maximizing IRS Schedule C Line 27b deductions.';
+  '2026 benchmark of 40 US solopreneur tech stacks: solo businesses spend ~$145/mo on legacy SaaS and can save ~$1,205/yr per niche with leaner tools.';
 
 const baseMetadata = buildPageMetadata({
   title: REPORT_TITLE,

@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!niche) return {};
 
   return buildPageMetadata({
-    title: `Best Lean Tech Stack for ${niche.roleLabel} (2026 Cost Audit) | SoloStackLM`,
-    description: `${niche.summary} Compare real monthly SaaS pricing and calculate your annual savings.`,
+    title: `Lean Tech Stack for ${niche.roleLabel} (2026) | SoloStackLM`,
+    description: `${niche.summary} Compare monthly SaaS costs & estimate annual savings.`,
     path: `/stack/${niche.slug}/`,
   });
 }
