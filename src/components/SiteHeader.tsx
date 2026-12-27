@@ -3,7 +3,7 @@ import Link from 'next/link';
 import SiteSearch from '@/components/SiteSearch';
 
 interface SiteHeaderProps {
-  active?: 'home' | 'tools' | 'niche' | 'reports';
+  active?: 'home' | 'tools' | 'templates' | 'niche' | 'reports';
 }
 
 export default function SiteHeader({ active = 'home' }: SiteHeaderProps) {
@@ -50,6 +50,16 @@ export default function SiteHeader({ active = 'home' }: SiteHeaderProps) {
             >
               8
             </span>
+          </Link>
+          <Link
+            href="/templates/"
+            className={`rounded-[6px] px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)] ${
+              active === 'templates'
+                ? 'bg-[var(--color-primary-navy)] text-white'
+                : 'text-slate-700 hover:bg-[var(--bg-warm-ivory)] hover:text-[var(--color-primary-navy)]'
+            }`}
+          >
+            Templates
           </Link>
         </nav>
       </div>

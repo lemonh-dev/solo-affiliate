@@ -12,7 +12,8 @@ export type TrackingEventName =
   | 'email_submit'
   | 'savings_calculated'
   | 'affiliate_link_clicked'
-  | 'pdf_lead_captured';
+  | 'pdf_lead_captured'
+  | 'template_copy_requested';
 
 export const AFFILIATE_VALUE_MAP: Record<string, number> = {
   bonsai: 15,
@@ -20,6 +21,7 @@ export const AFFILIATE_VALUE_MAP: Record<string, number> = {
   systeme: 25,
   kit: 25,
   keeper: 15,
+  wise: 15,
 };
 
 function generateEventId(): string {

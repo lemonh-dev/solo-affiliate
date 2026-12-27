@@ -21,6 +21,12 @@
 - [Profession-Specific Schedule C Deduction Checklist](https://solostacklm.com/tools/schedule-c-deduction-checklist/): Interactive 2026 IRS Schedule C deduction checklist synced to 40 US solopreneur professions with PDF export.
 - [S-Corp vs. Sole Proprietor Tax Savings Estimator](https://solostacklm.com/tools/scorp-tax-savings-estimator/): Compare 2026 Sole Proprietor 15.3% SE tax vs. S-Corp Reasonable Salary FICA tax and payroll overhead.
 
+## Free Google Sheets Templates
+- [Free Google Sheets Templates Hub](https://solostacklm.com/templates/): Publicly previewable Google Sheets templates built for US solopreneurs and 1099 freelancers (3 live free copies + 3 upcoming waitlist releases).
+- **2026-2027 Freelancer Income, Rate & Quarterly Tax Reserve Tracker** (Live): Includes Quarterly Tax Calculator (15.3% SE tax, Form 1040-ES reserves), Rate Calculator (W2 to 1099), Income & Retainer Log, and Cash Flow & Tax Reserve tabs.
+- **Tax Year 2026 IRS Schedule C Expense & Mileage Tracker** (Live): Includes Dashboard (Tax Year 2026), Income & 1099-NEC Log ($2,000 reporting threshold), Expense Log (Schedule C Line 27b & Line 10), 2026 Mileage Log ($0.725/mi H1 & $0.76/mi H2 split rates), and 2027 Tracker tabs.
+- **2027 Solo Business Plan & 90-Day Goal Tracker** (Live): Includes KPI Dashboard, Offer & Pricing, 90-Day Execution Roadmap, and Monthly Revenue Goal tabs.
+
 ## Programmatic Niche Stack Audits (40 Pages)
 
 ### Phase 1 — Content & Media Creators (12 Pages)

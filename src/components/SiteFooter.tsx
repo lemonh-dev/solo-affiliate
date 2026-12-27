@@ -36,6 +36,9 @@ export default function SiteFooter() {
             <Link href="/tools" className="hover:text-[var(--color-primary-navy)]">
               Free Tools
             </Link>
+            <Link href="/templates/" className="hover:text-[var(--color-primary-navy)]">
+              Templates
+            </Link>
             <Link href="/about" className="hover:text-[var(--color-primary-navy)]">
               About
             </Link>
