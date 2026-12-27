@@ -13,7 +13,10 @@ export type TrackingEventName =
   | 'savings_calculated'
   | 'affiliate_link_clicked'
   | 'pdf_lead_captured'
-  | 'template_copy_requested';
+  | 'template_copy_requested'
+  | 'template_cta_click'
+  | 'template_sheet_preview_click'
+  | 'template_sheet_copy_click';
 
 export const AFFILIATE_VALUE_MAP: Record<string, number> = {
   bonsai: 15,

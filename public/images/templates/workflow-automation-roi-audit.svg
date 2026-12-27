@@ -4,8 +4,8 @@
   <rect y="38" width="640" height="8" fill="#2B2B56"/>
   <rect x="0" y="46" width="640" height="3" fill="#D6B76C"/>
   <text x="20" y="29" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold">Solopreneur Time &amp; Workflow Automation ROI Audit</text>
-  <rect x="524" y="12" width="96" height="22" rx="4" fill="#FDFBF7"/>
-  <text x="572" y="27" text-anchor="middle" fill="#2B2B56" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold">COMING SOON</text>
+  <rect x="524" y="12" width="96" height="22" rx="4" fill="#D6B76C"/>
+  <text x="572" y="27" text-anchor="middle" fill="#2B2B56" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold">GOOGLE SHEETS</text>
 
   <!-- KPI Row -->
   <rect x="20" y="64" width="190" height="62" rx="6" fill="#FDFBF7" stroke="#D6B76C" stroke-width="1"/>

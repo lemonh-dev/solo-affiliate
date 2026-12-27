@@ -170,6 +170,13 @@ export default function TemplateCopyModal({
                     href={template.copyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      pushTrackingEvent('template_sheet_copy_click', {
+                        template_slug: template.slug,
+                        kit_tag: template.kitTag,
+                        location: 'copy_modal',
+                      })
+                    }
                     className="inline-flex w-full items-center justify-center rounded-[8px] bg-[var(--color-savings)] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
                   >
                     Open Google Sheet &amp; Make a Copy →

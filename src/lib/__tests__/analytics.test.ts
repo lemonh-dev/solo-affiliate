@@ -181,5 +181,29 @@ describe('analytics', () => {
       annual_savings: 960,
       recommended_tools: 'bonsai,make',
     });
+
+    pushTrackingEvent('template_sheet_preview_click', {
+      template_slug: 'schedule-c-expense-mileage-tracker',
+      kit_tag: 'tpl_schedule_c_2026',
+      location: 'detail_page',
+    });
+    expect(window.dataLayer![8]).toMatchObject({
+      event: 'template_sheet_preview_click',
+      template_slug: 'schedule-c-expense-mileage-tracker',
+      kit_tag: 'tpl_schedule_c_2026',
+      location: 'detail_page',
+    });
+
+    pushTrackingEvent('template_sheet_copy_click', {
+      template_slug: 'schedule-c-expense-mileage-tracker',
+      kit_tag: 'tpl_schedule_c_2026',
+      location: 'copy_modal',
+    });
+    expect(window.dataLayer![9]).toMatchObject({
+      event: 'template_sheet_copy_click',
+      template_slug: 'schedule-c-expense-mileage-tracker',
+      kit_tag: 'tpl_schedule_c_2026',
+      location: 'copy_modal',
+    });
   });
 });

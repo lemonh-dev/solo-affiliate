@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import TemplateCopyModal from '@/components/TemplateCopyModal';
+import { pushTrackingEvent } from '@/lib/analytics';
 import type { TemplateItem } from '@/data/templates';
 
 interface TemplatesGridClientProps {
@@ -13,11 +14,21 @@ interface TemplatesGridClientProps {
 export default function TemplatesGridClient({ templates }: TemplatesGridClientProps) {
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateItem | null>(null);
 
+  const handleOpenModal = (template: TemplateItem) => {
+    pushTrackingEvent('template_cta_click', {
+      template_slug: template.slug,
+      kit_tag: template.kitTag,
+      location: 'hub_page',
+    });
+    setSelectedTemplate(template);
+  };
+
   return (
     <>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {templates.map((template) => {
           const isLive = template.status === 'live';
+          const detailHref = `/templates/${template.slug}/`;
 
           return (
             <article
@@ -25,7 +36,10 @@ export default function TemplatesGridClient({ templates }: TemplatesGridClientPr
               className="flex flex-col overflow-hidden rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-sm transition-colors hover:border-[var(--color-accent-gold-hover)]"
             >
               {/* Preview Thumbnail */}
-              <div className="relative border-b border-[var(--border-subtle)] bg-[#F8FAFC] p-3">
+              <Link
+                href={detailHref}
+                className="relative block border-b border-[var(--border-subtle)] bg-[#F8FAFC] p-3"
+              >
                 <Image
                   src={template.previewImage}
                   alt={template.previewAlt}
@@ -42,12 +56,17 @@ export default function TemplatesGridClient({ templates }: TemplatesGridClientPr
                 >
                   {isLive ? 'Live • Free Copy' : 'Coming Soon'}
                 </span>
-              </div>
+              </Link>
 
               {/* Card Body */}
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-base font-extrabold leading-snug text-[var(--color-primary-navy)]">
-                  {template.title}
+                  <Link
+                    href={detailHref}
+                    className="hover:text-[var(--color-savings)] focus-visible:outline-none focus-visible:underline"
+                  >
+                    {template.shortTitle}
+                  </Link>
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   {template.outcomeSummary}
@@ -105,7 +124,7 @@ export default function TemplatesGridClient({ templates }: TemplatesGridClientPr
                   <div className="flex flex-col gap-2">
                     <button
                       type="button"
-                      onClick={() => setSelectedTemplate(template)}
+                      onClick={() => handleOpenModal(template)}
                       className={`w-full rounded-[8px] px-4 py-2.5 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)] ${
                         isLive
                           ? 'bg-[var(--color-primary-navy)] text-white hover:bg-[var(--color-primary-navy-hover)]'
@@ -115,16 +134,36 @@ export default function TemplatesGridClient({ templates }: TemplatesGridClientPr
                       {isLive ? 'Get Free Copy →' : 'Join Waitlist →'}
                     </button>
 
-                    {isLive && template.previewUrl && (
-                      <a
-                        href={template.previewUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-white px-4 py-2 text-xs font-semibold text-[var(--color-primary-navy)] transition-colors hover:border-[var(--color-accent-gold-hover)] hover:bg-[var(--bg-warm-ivory)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
+                    <div className="grid grid-cols-2 gap-2">
+                      <Link
+                        href={detailHref}
+                        className="inline-flex items-center justify-center rounded-[8px] border border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)] px-3 py-2 text-xs font-semibold text-[var(--color-primary-navy)] transition-colors hover:bg-[var(--color-accent-gold)]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
                       >
-                        Preview Sheet (Read-Only) ↗
-                      </a>
-                    )}
+                        Preview Details
+                      </Link>
+
+                      {isLive && template.previewUrl ? (
+                        <a
+                          href={template.previewUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            pushTrackingEvent('template_sheet_preview_click', {
+                              template_slug: template.slug,
+                              kit_tag: template.kitTag,
+                              location: 'hub_page',
+                            })
+                          }
+                          className="inline-flex items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-white px-3 py-2 text-xs font-semibold text-[var(--color-primary-navy)] transition-colors hover:border-[var(--color-accent-gold-hover)] hover:bg-[var(--bg-warm-ivory)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-navy)]"
+                        >
+                          Read-Only ↗
+                        </a>
+                      ) : (
+                        <span className="inline-flex items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-slate-50 px-3 py-2 text-xs text-slate-400">
+                          In QA
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

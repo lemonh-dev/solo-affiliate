@@ -101,7 +101,7 @@ export default function TemplatesHubPage() {
             position: index + 1,
             name: tpl.title,
             description: tpl.outcomeSummary,
-            url: `${PAGE_URL}#${tpl.slug}`,
+            url: `https://solostacklm.com/templates/${tpl.slug}/`,
           })),
         },
       },
@@ -177,7 +177,7 @@ export default function TemplatesHubPage() {
           </nav>
 
           <span className="inline-block rounded-full border border-[var(--color-accent-gold)] bg-[var(--bg-warm-ivory)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--color-savings)]">
-            3 Live Free Google Sheets • 3 Upcoming Releases • Built for 2026–2027 US Taxes
+            6 Live Free Google Sheets • Built for 2026–2027 US Solopreneurs
           </span>
 
           <h1 className="mx-auto mt-4 max-w-4xl text-3xl font-extrabold tracking-tight text-[var(--color-primary-navy)] sm:text-5xl">
@@ -227,7 +227,7 @@ export default function TemplatesHubPage() {
               </p>
             </div>
             <span className="font-mono text-xs font-semibold text-[var(--color-savings)]">
-              3 Live Now • 3 Waitlist Open
+              All 6 Live Now • Instant Free Copy
             </span>
           </div>
 
