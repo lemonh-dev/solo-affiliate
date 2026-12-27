@@ -161,10 +161,20 @@ export default function TemplateCopyModal({
                   Your Free Google Sheet Is Ready!
                 </h3>
                 <p className="mt-2 text-sm text-slate-600">
-                  Click below to open <strong className="text-[var(--color-primary-navy)]">{template.title}</strong>{' '}
-                  in Google Drive and click <strong>Make a copy</strong>. A backup link has also been
+                  Click below to open{' '}
+                  <strong className="text-[var(--color-primary-navy)]">{template.title}</strong> in
+                  Google Drive and click <strong>Make a copy</strong>. A backup link has also been
                   queued for <strong className="text-[var(--color-primary-navy)]">{email}</strong>.
                 </p>
+                <div className="mt-3 rounded-[8px] border border-[var(--color-accent-gold)]/70 bg-[var(--bg-warm-ivory)] px-3.5 py-2.5 text-left text-xs leading-relaxed text-slate-700">
+                  <strong className="text-[var(--color-primary-navy)]">
+                    Quick Access Note:
+                  </strong>{' '}
+                  If Google Drive shows <em>&ldquo;You need access&rdquo;</em>, simply click{' '}
+                  <strong>Request access</strong> — this is normal. We manually approve copy
+                  requests (usually within 24 hours), after which you can click{' '}
+                  <strong>Make a copy</strong>.
+                </div>
                 <div className="mt-6 flex flex-col gap-2.5">
                   <a
                     href={template.copyUrl}
@@ -229,7 +239,7 @@ export default function TemplateCopyModal({
             </h3>
             <p className="mt-1.5 text-sm text-slate-600">
               {isLive
-                ? 'Enter your email to immediately unlock the View-only Google Drive /copy link plus receive a backup link in your inbox.'
+                ? 'Enter your email to unlock the Google Drive /copy link plus receive a backup link in your inbox. If Google Drive asks for permission, click Request access and we will approve it promptly.'
                 : 'This template is currently in QA review. Enter your email and we will send your free Google Sheets /copy link as soon as it goes live.'}
             </p>
 
